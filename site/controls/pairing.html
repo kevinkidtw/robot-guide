@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PS3 搖桿 MAC 位址 A+B 配對教學｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+  <style>
+    .rg-step-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .rg-step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .rg-step-tag {
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
+    .rg-step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">調車 / 搖桿 MAC 配對教學</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">硬體設定 · 現場免電腦更換搖桿</p>
+    <h1>PS3 搖桿 MAC 位址 A+B 配對教學</h1>
+    <p class="rg-dek">賽場搖桿臨時沒電或故障時，選手可直接在 TuBit V2 主控板上以 A 與 B 鍵輸入新搖桿 MAC 位址，1 分鐘內完成重新綁定，支援開機 3 秒快速視窗、待命 1.5 秒長按進入，以及 30 秒自動逾時取消防呆。</p>
+  </header>
+
+  <!-- 第一區塊：配對原理與重要限制提醒 -->
+  <section class="rg-section">
+    <h2>一、配對原理與重要限制提醒</h2>
+    <p>學校配發的 30 支 PS3 藍牙搖桿，其 MAC 位址前三組固定為 <code>20:00:00:</code>，僅後三組兩位數 <code>G4 : G5 : G6</code>（即完整格式 <code>20:00:00:XX:YY:ZZ</code>）隨搖桿不同而異。因此主控板配對精靈僅需依序輸入第 4 組（G4）、第 5 組（G5）與第 6 組（G6）。</p>
+
+    <div class="rg-callout rg-callout-warn">
+      <h3 style="margin-top:0;">重要限制與防呆規則（操作前必讀）</h3>
+      <ul style="margin:0.4rem 0 0;padding-left:1.25rem;">
+        <li><b>僅支援十進位數字 <code>0 ~ 9</code></b>：主控板 A / B 鍵輸入法<b>只能輸入數字 <code>0~9</code>，不支援十六進位英文字母 <code>A~F</code></b>。若搖桿背面標籤寫有字母（例如 <code>1A</code> 或 <code>FF</code>），主控板無法輸入，賽場上請更換為標籤為純十進位數字的備用搖桿，或於賽前透過電腦工具將搖桿 MAC 寫入純數字。</li>
+        <li><b>按鍵功能定義</b>：進入配對精靈後，螢幕第一行會提示 <code>(A+1 B+10)</code>：
+          <ul>
+            <li><b>單按 B 鍵</b>：代表「十位數加 1」（循環：<code>00 → 10 → 20 ... → 90 → 00</code>）。</li>
+            <li><b>單按 A 鍵</b>：代表「個位數加 1」（循環：<code>00 → 01 → 02 ... → 09 → 00</code>）。</li>
+            <li><b>同時按 A+B 鍵</b>：代表「確認該組數值」，並自動前進到下一組（G4 → G5 → G6 → 存檔重開機）。</li>
+          </ul>
+        </li>
+        <li><b>放開才結算機制</b>：按鍵判定是以每 20ms（0.02 秒）輪詢一次並累加計數，<b>直到手指完全放開時才進行結算</b>。選手不必擔心兩隻手指無法精準在同一毫秒按下，只要在放開前 A 與 B 鍵都曾被按下，放開瞬間即判定為「A+B 確認」；單按 A 或 B 也只在放開時計數 +1，按住不放不會連加。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第二區塊：兩種進入配對精靈的方式 -->
+  <section class="rg-section">
+    <h2>二、兩種進入配對精靈的方式</h2>
+    <p>程式提供兩種進入 PS3 MAC 配對精靈的方式，無論剛開機或開機後待命中皆可進入：</p>
+
+    <div class="rg-grid-2">
+      <div class="rg-step-card">
+        <div class="rg-step-header">
+          <span class="rg-step-tag">方式一（最推薦）</span>
+          <h3 class="rg-step-title">開機 3 秒配對視窗</h3>
+        </div>
+        <p>控制板開啟電源開關瞬間，OLED 螢幕第一行會顯示 <code>A+B:SET PS3 MAC</code>，第二行顯示目前記憶的舊 MAC 位址，持續停留 <b>3 秒</b>（系統每 0.05 秒偵測一次，共偵測 60 次）。</p>
+        <p><b>操作方式</b>：在 3 秒倒數結束前，雙手同時按下主控板 <b>A + B 鍵並放開</b>，即可立即進入配對精靈。</p>
+        <p style="color:var(--ink-3);font-size:0.86rem;margin-bottom:0;">※ 若 3 秒內未按任何鍵，系統將執行 <code>Ps3.begin()</code> 啟動藍牙並直接載入記憶中的車種。</p>
+      </div>
+
+      <div class="rg-step-card">
+        <div class="rg-step-header">
+          <span class="rg-step-tag">方式二（開機後補救）</span>
+          <h3 class="rg-step-title">待命時長按 A+B 滿 1.5 秒</h3>
+        </div>
+        <p>若開機時錯過 3 秒視窗，在<b>夾爪車模式 0（待命調參）</b>或<b>發射車模式</b>下，當底盤處於停止狀態時，亦可隨時切換搖桿。</p>
+        <p><b>操作方式</b>：雙手同時按住主控板 <b>A + B 鍵滿 1.5 秒以上</b>（系統輪詢累計 ≥ 75 ticks）再放開，即可進入配對精靈。</p>
+        <p style="color:var(--ink-3);font-size:0.86rem;margin-bottom:0;">※ <b>防誤觸保護</b>：比賽進行中的夾爪車模式 1（自動化中）、模式 2（完成鎖車）與模式 3（全手動中）會完全忽略主控板按鍵，無法進入配對。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三區塊：逐步教學（以搖桿 20:00:00:01:45:18 為例） -->
+  <section class="rg-section">
+    <h2>三、逐步教學（以搖桿 20:00:00:01:45:18 為例）</h2>
+    <p>假設選手於賽前更換編號為 <code>20:00:00:01:45:18</code> 的 PS3 搖桿（第 4 組 G4 = <code>01</code>、第 5 組 G5 = <code>45</code>、第 6 組 G6 = <code>18</code>），請依照以下步驟逐一操作：</p>
+
+    <!-- 開機視窗 -->
+    <div class="rg-step-card">
+      <div class="rg-step-header">
+        <span class="rg-step-tag">開機視窗</span>
+        <h3 class="rg-step-title">電源開啟，進入 3 秒開機配對視窗</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>開啟 TuBit V2 電源開關。螢幕第一行顯示 <code>A+B:SET PS3 MAC</code>，第二行顯示目前控制板儲存的 MAC 位址（例如預設值 <code>20:00:00:01:45:63</code>）。</p>
+          <p><b>動作</b>：在 3 秒內同時按下主控板 <b>A + B 鍵並放開</b>。</p>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（停留 3 秒）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1">A+B:SET PS3 MAC</div>
+            <div class="rg-oled-line2">20:00:00:01:45:63</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 0 -->
+    <div class="rg-step-card">
+      <div class="rg-step-header">
+        <span class="rg-step-tag">步驟 0</span>
+        <h3 class="rg-step-title">進入配對精靈，後三組歸零</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>系統在進入配對時，會先在 RAM 記憶體中備份原有的 MAC 位址（以供 30 秒逾時取消時還原），並將畫面後三組重置為 <code>00:00:00</code>，等待設定第 4 組（G4）。</p>
+          <p><b>畫面提示</b>：<code>MAC G4(A+1 B+10)</code> 代表目前正在設定 G4，單按 A 鍵加個位數、單按 B 鍵加十位數。</p>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（待命輸入 G4）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1">MAC G4(A+1 B+10)</div>
+            <div class="rg-oled-line2">20:00:00:00:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="rg-step-card">
+      <div class="rg-step-header">
+        <span class="rg-step-tag">步驟 1</span>
+        <h3 class="rg-step-title">設定第 4 組 G4 = 01</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>目標數值為 <code>01</code>（十位數為 0、個位數為 1）：</p>
+          <ol style="padding-left:1.25rem;margin:0.4rem 0;">
+            <li>十位數目前已為 <code>0</code>，不需按 B 鍵。</li>
+            <li>單按主控板 <b>A 鍵 1 次</b>，個位數由 0 變為 1，第二行顯示 <code>20:00:00:01:00:00</code>。</li>
+            <li>確認第二行 G4 顯示 <code>01</code> 無誤後，同時按下主控板 <b>A + B 鍵放開</b>確認。</li>
+          </ol>
+          <p>系統確認 G4 完成，畫面自動前進到第 5 組（G5）。</p>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（G4 設定完成時）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1">MAC G4(A+1 B+10)</div>
+            <div class="rg-oled-line2">20:00:00:01:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="rg-step-card">
+      <div class="rg-step-header">
+        <span class="rg-step-tag">步驟 2</span>
+        <h3 class="rg-step-title">設定第 5 組 G5 = 45</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>目標數值為 <code>45</code>（十位數為 4、個位數為 5）：</p>
+          <ol style="padding-left:1.25rem;margin:0.4rem 0;">
+            <li>單按主控板 <b>B 鍵 4 次</b>，十位數由 0 累加至 4。</li>
+            <li>單按主控板 <b>A 鍵 5 次</b>，個位數由 0 累加至 5。</li>
+            <li>確認第二行顯示 <code>20:00:00:01:45:00</code> 無誤後，同時按下主控板 <b>A + B 鍵放開</b>確認。</li>
+          </ol>
+          <p>系統確認 G5 完成，畫面自動前進到第 6 組（G6）。</p>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（G5 設定完成時）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1">MAC G5(A+1 B+10)</div>
+            <div class="rg-oled-line2">20:00:00:01:45:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="rg-step-card">
+      <div class="rg-step-header">
+        <span class="rg-step-tag">步驟 3</span>
+        <h3 class="rg-step-title">設定第 6 組 G6 = 18</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>目標數值為 <code>18</code>（十位數為 1、個位數為 8）：</p>
+          <ol style="padding-left:1.25rem;margin:0.4rem 0;">
+            <li>單按主控板 <b>B 鍵 1 次</b>，十位數由 0 累加至 1。</li>
+            <li>單按主控板 <b>A 鍵 8 次</b>，個位數由 0 累加至 8。</li>
+            <li>確認第二行完整 MAC 顯示 <code>20:00:00:01:45:18</code> 無誤後，同時按下主控板 <b>A + B 鍵放開</b>確認。</li>
+          </ol>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（G6 設定完成時）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1">MAC G6(A+1 B+10)</div>
+            <div class="rg-oled-line2">20:00:00:01:45:18</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="rg-step-card">
+      <div class="rg-step-header">
+        <span class="rg-step-tag">步驟 4</span>
+        <h3 class="rg-step-title">存入 EEPROM / NVS 並自動重新開機套用</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>完成第 6 組確認後，程式會自動將新 MAC 位址寫入 EEPROM（位址 0～5，並於位址 15 寫入校驗標記 <code>0xA5</code>）或 NVS（鍵名 <code>mac4t ~ mac6o</code>）。</p>
+          <p>螢幕顯示 <code>PS3 MAC SAVED!</code> 停留 <b>1.0 秒</b>後，系統將自動呼叫 <code>ESP.restart()</code> 重新開機，重啟 ESP32 藍牙控制器並以新 MAC 位址初始化藍牙堆疊。</p>
+          <p><b>重新開機後</b>：按下 PS3 搖桿中央圓形 <b>PS 鍵</b>，搖桿紅燈由 4 燈慢閃變為 1 燈長亮，即完成連線！</p>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（存檔重開機）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1">PS3 MAC SAVED!</div>
+            <div class="rg-oled-line2">20:00:00:01:45:18</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 補充情境 -->
+    <div class="rg-step-card" style="border-left:4px solid var(--warn);">
+      <div class="rg-step-header">
+        <span class="rg-step-tag" style="background:var(--warn-strong);">補充防呆</span>
+        <h3 class="rg-step-title">30 秒無按鍵自動逾時取消</h3>
+      </div>
+      <div class="rg-grid-2">
+        <div>
+          <p>若在設定 G4、G5 或 G6 的任一步驟中，選手超過 <b>30 秒</b>（系統計數 600 次 × 50ms）未按任何主控板按鍵，自動防呆機制將會觸發：</p>
+          <ul style="padding-left:1.25rem;margin:0.4rem 0;">
+            <li>系統<b>完全不寫入 EEPROM 或 NVS</b>，保護 Flash 壽命。</li>
+            <li>自動還原進入配對精靈前備份的原有 MAC 位址。</li>
+            <li>螢幕顯示 <code>PAIR CANCEL / RESTORED</code> 停留 <b>1.0 秒</b>後，自動返回進入前的操作畫面。</li>
+          </ul>
+        </div>
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">OLED 螢幕畫面（30 秒逾時取消）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1" style="text-align:center;">PAIR CANCEL</div>
+            <div class="rg-oled-line2" style="color:var(--warn);">RESTORED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四區塊：配對後連線檢查與賽場快速排查 -->
+  <section class="rg-section">
+    <h2>四、配對後連線檢查與賽場快速排查</h2>
+    <div class="rg-callout rg-callout-ok">
+      <b>配對完成連線 3 步驟確認：</b>
+      <ol style="margin:0.4rem 0 0;padding-left:1.25rem;">
+        <li><b>主控板已重啟</b>：確認 OLED 顯示 <code>A:CLAW 1.FWD</code>（夾爪車）或 <code>B:GUN ANGLE</code>（發射車）。</li>
+        <li><b>喚醒 PS3 搖桿</b>：輕按搖桿中央圓形 <b>PS 鍵</b>，前方 4 顆紅色指示燈開始同步閃爍。</li>
+        <li><b>確認長亮配對成功</b>：連線成功後，搖桿前方僅<b>第 1 顆紅色指示燈長亮</b>（其餘 3 顆熄滅），此時推動搖桿即可正常操控。</li>
+      </ol>
+    </div>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th style="min-width:180px;">異常現象</th>
+            <th style="min-width:220px;">可能原因</th>
+            <th style="min-width:260px;">現場快速處置方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>搖桿 4 顆紅燈持續閃爍，隨後熄滅</b></td>
+            <td>1. MAC 位址按錯<br>2. 主控板藍牙尚未啟動<br>3. 搖桿曾與其他電腦配對</td>
+            <td>1. 重新開機或長按 A+B 滿 1.5 秒，重新核對 G4~G6 數值。<br>2. 關閉主控板電源等待 3 秒再開機。<br>3. 以迴紋針按壓搖桿背部的小孔 Reset 鍵後再按 PS 鍵。</td>
+          </tr>
+          <tr>
+            <td><b>按 PS 鍵後紅燈完全不亮或閃兩下即滅</b></td>
+            <td>搖桿鋰電池電量過低</td>
+            <td>立即更換備用搖桿，並利用 A+B 配對精靈將主控板綁定至新搖桿 MAC。</td>
+          </tr>
+          <tr>
+            <td><b>畫面顯示 PAIR CANCEL</b></td>
+            <td>在 G4~G6 設定時超過 30 秒未按鍵</td>
+            <td>此為正常防呆保護。原 MAC 已自動還原，若需配對請再次按住 A+B 滿 1.5 秒放開進入。</td>
+          </tr>
+          <tr>
+            <td><b>搖桿背後標籤含英文字母（如 1A）</b></td>
+            <td>該支搖桿燒錄之 MAC 位址含十六進位字母</td>
+            <td>主控板無法輸入 A~F，請更換背面標籤為純十進位數字之備用搖桿。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:1.25rem;">
+      <a class="rg-btn" href="index.html">前往按鍵操作總表 ＆ OLED 模擬器練習試按 →</a>
+      <a class="rg-btn rg-btn-secondary" href="../match/checklist.html" style="margin-left:0.5rem;">查看賽前檢查清單 →</a>
+    </p>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

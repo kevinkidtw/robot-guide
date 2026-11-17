@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>賽前檢查清單 ＆ 比賽當下流程｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">上場 / 賽前檢查與比賽流程</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">選手 · 賽場手機速查</p>
+    <h1>賽前檢查清單 ＆ 比賽當下流程</h1>
+    <p class="rg-dek">提供賽前 3 分鐘可勾選檢查清單（手機瀏覽器自動儲存紀錄），以及機器人 A（全國賽自動化）與機器人 B（純手動夾爪／發射車）的比賽當下操作流程對照。</p>
+  </header>
+
+  <!-- 第一區塊：賽前檢查清單 -->
+  <section class="rg-section">
+    <h2>一、賽前 3 分鐘上場檢查清單（可勾選）</h2>
+    <div class="rg-callout rg-callout-ok">
+      <strong>提示：</strong>本清單勾選狀態會即時保存在手機瀏覽器中，跳出頁面或重新整理不會遺失。換場或換隊時，可點擊清單底部的重置按鈕一鍵清除所有紀錄。
+    </div>
+
+    <div class="rg-check-list">
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c1">
+        <div>
+          <strong>1. 電源與開機 MAC 核對</strong>
+          <p>開啟車輛電源，在前 3 秒配對視窗注視 OLED 螢幕第二行（<code>20:00:00:XX:YY:ZZ</code>），確認後三組數字是否與手把背後貼紙完全一致。若號碼不對，立即在 3 秒內按主控板 <code>A+B</code> 放開進入配對精靈重新設定。</p>
+        </div>
+      </label>
+
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c2">
+        <div>
+          <strong>2. 車種與快拆機構確認</strong>
+          <p>開機後確認 OLED 第一行顯示 <code>A:CLAW</code>（夾爪車）或 <code>B:GUN</code>（發射車），必須與目前安裝的快拆機構相符。夾爪車確認 <code>S0</code>（轉向）、<code>S7</code>（升降）、<code>S6</code>（夾爪）接線牢固且機構螺絲鎖緊；發射車確認 <code>S0</code>（轉向）、<code>S1</code>（仰角）、<code>S2</code>（發射機構）接線妥當。</p>
+        </div>
+      </label>
+
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c3">
+        <div>
+          <strong>3. 拔電重開記憶實測（首次燒錄或換車必做）</strong>
+          <p>新程式燒錄或更換電池後，拔開電池電源線等待 10 秒後重新通電開機，確認 OLED 顯示之車種、MAC 與 P1～P7 參數均完整保留，未被還原成預設值。</p>
+        </div>
+      </label>
+
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c4">
+        <div>
+          <strong>4. PS3 搖桿藍牙連線測試</strong>
+          <p>開機 3 秒視窗結束後，按下 PS3 搖桿中央 PS 鍵喚醒手把，確認搖桿紅色指示燈由閃爍轉為恆亮（非閃爍），代表藍牙通訊已成功建立。</p>
+        </div>
+      </label>
+
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c5">
+        <div>
+          <strong>5. 夾爪車 P1～P7 參數巡檢</strong>
+          <p>夾爪車在待命模式 0 下，使用方向鍵 <code>← / →</code> 將 <code>P1 ~ P7</code> 逐一翻過，對照隨身 A6 口袋卡確認數值正確（預設為 <code>68, 19, 28, 24, 9, 43, 59</code>），特別確認現場微調後的 <code>P2</code> 與 <code>P6</code> 修正值已就緒。</p>
+        </div>
+      </label>
+
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c6">
+        <div>
+          <strong>6. 手指防誤觸確認（重要）</strong>
+          <p>調完參數後手指立刻離開搖桿下方的 <code>L2 / R2</code> 扳機鍵（避免同時壓下誤觸 <code>L2+R2</code> 參數重設）。<strong>機器人 A 選手特別注意：開賽自動化完成前，嚴禁按下 <code>SELECT</code> 或 <code>SELECT + R1</code></strong>。</p>
+        </div>
+      </label>
+
+      <label class="rg-check-item">
+        <input type="checkbox" data-rg-check="c7">
+        <div>
+          <strong>7. 出發區精準擺位定位（機器人 A）</strong>
+          <p>將機器人 A 依擺車方式擺正：<strong>車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線）</strong>，確認底盤輪子無卡異物。雙手完全離開主控板 A、B 實體按鍵，雙手握好搖桿待命，等待裁判開賽口令。</p>
+        </div>
+      </label>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      <button type="button" class="rg-btn rg-btn-secondary" id="rg-checklist-reset">🔄 清除所有勾選紀錄（下一場重置）</button>
+    </div>
+  </section>
+
+  <!-- 第二區塊：比賽當下操作流程 -->
+  <section class="rg-section">
+    <h2>二、比賽當下操作流程（雙欄對照）</h2>
+    <p>全國賽標準編組通常為機器人 A 負責自動化路徑與後續夾取，機器人 B 負責全程手動夾取或遠程發射。請依各自車輛角色確認操作步驟：</p>
+
+    <div class="rg-grid-2">
+      <!-- 左欄：機器人 A -->
+      <article class="rg-card" style="background:var(--plane);border:1px solid var(--rule);border-radius:8px;padding:1.1rem;">
+        <div class="rg-kicker" style="color:var(--accent);">自動化主攻車</div>
+        <h3 style="margin-top:0.2rem;font-size:1.18rem;color:var(--ink);">機器人 A（全國賽自動化 → 裁判確認 → 手動夾爪）</h3>
+        
+        <div class="rg-callout rg-callout-danger" style="margin:0.75rem 0;">
+          <strong>⚠️ 賽規防扣分警告：</strong><br>
+          開賽前與自動化進行中，<strong>嚴禁按 <code>SELECT</code> 或 <code>SELECT + R1</code></strong>！依全國賽補充規則一（三），未完成自動化任務即切換至手動模式者，<b>每次扣 2 分</b>。
+        </div>
+
+        <ol style="padding-left:1.25rem;margin:0.6rem 0;">
+          <li>
+            <strong>開賽前（模式 0 待命）</strong>：<br>
+            車輛依擺車方式停在出發區，底盤鎖定（<code>0, 0, 0</code>），OLED 顯示 <code>A:CLAW 1.FWD</code> / 數值。雙手輕握搖桿，手指懸空於 <code>START</code> 鍵上方。
+          </li>
+          <li>
+            <strong>開賽號令（按一下 <code>START</code> 啟動自動化）</strong>：<br>
+            聽到裁判鳴笛後，按一下搖桿 <strong><code>START</code></strong> 鍵。程式會自動將目前的 <code>P1~P7</code> 參數存入 EEPROM/NVS 並切入 <strong>模式 1</strong>（OLED 顯示 <code>A:CLAW AUTO</code> / <code>RUNNING...</code>）。機器人依序自動執行：
+            <ul style="margin:0.3rem 0;padding-left:1.1rem;font-size:0.86rem;color:var(--ink-2);">
+              <li>預備姿態（手臂置中 90°、升降抬至 30°、夾爪張開 80°）</li>
+              <li>P1 前進 → P2 左移 → P3 前進到齒輪前 6 cm</li>
+              <li>自動夾取齒輪（手臂降至 10° → 慢速前進 6 cm 套入 → 夾緊 150° 並停 1 秒確定夾穩 → 抬升至 65°）</li>
+              <li>P4 右移 → P5 前進 → P6 右移靠向側牆 → P7 前進到 8cm 高佔領台前</li>
+              <li>放置齒輪（手臂降至 45° → 夾爪張開 80° → 抬升至 65°）</li>
+              <li>第 8 段慢速後退 15cm 後完全停車</li>
+            </ul>
+          </li>
+          <li>
+            <strong>正常完成（模式 2 完成鎖車 → 舉手 → 單按 <code>SELECT</code> 解鎖）</strong>：<br>
+            後退完成後進入 <strong>模式 2</strong>（OLED 顯示 <code>AUTO DONE!</code> / <code>PRESS SELECT</code>），底盤強制煞停鎖定。<br>
+            👉 <strong>請先舉手向裁判報告「自動化完成」！</strong><br>
+            等待裁判點頭確認後，選手<strong>單按一下 PS3 <code>SELECT</code> 鍵</strong>，底盤解鎖並切入 <strong>模式 3</strong>（OLED 顯示 <code>A:CLAW MODE</code> / <code>MANUAL</code>），開始進行手動夾取搬運。
+          </li>
+          <li>
+            <strong>卡牆或嚴重偏離（緊急中止流程）</strong>：<br>
+            若自動化行進中遇車輪打滑或碰撞卡牆，選手在模式 1 按住 <strong><code>SELECT + START</code></strong> 雙鍵。<br>
+            車輛在當前段落動作結束時會立即煞停，OLED 顯示 <code>AUTO ABORT / READY AGAIN</code> 1.0 秒。雙鍵放開後自動回到 <strong>模式 0</strong>（不會誤入模式 2 或手動模式）。<br>
+            👉 <strong>選手向裁判舉手並獲同意後</strong>，將車輛抱回出發區依擺車方式重新對齊，可在模式 0 微調偏差段落的 P 參數，再按 <strong><code>START</code></strong> 重新執行自動化。
+          </li>
+          <li>
+            <strong>練習時退回調參</strong>：<br>
+            在模式 2 或模式 3，若想回到模式 0 重新調整參數，請<strong>長按 PS3 <code>START</code> 滿 1.0 秒</strong>（按下瞬間先停車，短按無作用）。放開後即安全回到模式 0。
+          </li>
+        </ol>
+      </article>
+
+      <!-- 右欄：機器人 B -->
+      <article class="rg-card" style="background:var(--plane);border:1px solid var(--rule);border-radius:8px;padding:1.1rem;">
+        <div class="rg-kicker" style="color:var(--ok);">全手動支援車</div>
+        <h3 style="margin-top:0.2rem;font-size:1.18rem;color:var(--ink);">機器人 B（全程手動夾爪車 或 發射車）</h3>
+
+        <div class="rg-callout rg-callout-ok" style="margin:0.75rem 0;">
+          <strong>💡 角色定位：</strong><br>
+          機器人 B 不負責執行全國賽自動化任務，開賽後可立即投入手動搬運或精準射擊，爭取第一時間搶奪物資或得分。
+        </div>
+
+        <h4 style="margin:0.85rem 0 0.35rem;font-size:0.98rem;color:var(--ink);">選擇一：配置為全手動夾爪車（<code>carType == 0</code>）</h4>
+        <ul style="padding-left:1.25rem;margin:0.4rem 0;">
+          <li><strong>開機待命</strong>：開機後停在模式 0（底盤鎖定）。</li>
+          <li><strong>開賽啟動</strong>：開賽號令下達後，同時按下 <strong><code>SELECT + R1</code> 雙鍵</strong>，系統自動儲存參數並跳過自動化，直接進入 <strong>模式 3</strong>（<code>A:CLAW MODE / MANUAL</code>）。</li>
+          <li><strong>手動操控速查</strong>：
+            <ul style="margin:0.2rem 0;padding-left:1.1rem;font-size:0.86rem;color:var(--ink-2);">
+              <li>底盤：左搖桿前後左右平移、右搖桿全速旋轉、<code>L2</code> 快速後退</li>
+              <li>夾爪：<code>L1</code> 張開（80°）、<code>R1</code> 夾緊（150°）</li>
+              <li>升降：<code>↑</code> 升至最高（65°）、<code>↓</code> 降至最低（10°）、<code>△ / ✕</code> 微調升降 ±0.1°</li>
+              <li>旋轉：<code>←</code> 左轉（125°）、<code>→</code> 右轉（55°）、<code>R2</code> 置中回正（90°）、<code>□ / ○</code> 微調左右 ±0.1°</li>
+              <li>退回調參：長按 <code>START</code> 滿 1.0 秒回到模式 0</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4 style="margin:0.9rem 0 0.35rem;font-size:0.98rem;color:var(--ink);">選擇二：配置為發射車（<code>carType == 1</code>）</h4>
+        <ul style="padding-left:1.25rem;margin:0.4rem 0;">
+          <li><strong>切換車種</strong>：在夾爪車模式 0 單按主控板實體 <strong><code>B</code></strong> 鍵切換為發射車（OLED 顯示 <code>B:GUN ANGLE / 0</code>，並永久記憶車種）。</li>
+          <li><strong>開賽啟動</strong>：開賽後直接推動搖桿即可開始操控，無需按解鎖鍵。</li>
+          <li><strong>手動操控速查</strong>：
+            <ul style="margin:0.2rem 0;padding-left:1.1rem;font-size:0.86rem;color:var(--ink-2);">
+              <li>底盤：左搖桿前後左右平移、右搖桿<strong>慢速精準旋轉</strong>（<code>RX / 3</code>，瞄準專用）、<code>L1</code> 定速左移、<code>R1</code> 定速右移（速度 100）、<code>L2</code> 快速後退</li>
+              <li>發射台轉向：<code>←</code> 一鍵左（135°）、<code>→</code> 一鍵右（45°）、<code>□ / ○</code> 微調左右 ±0.1°</li>
+              <li>仰角控制：<code>↑</code> 一鍵高（45° / 顯示 15）、<code>↓</code> 一鍵低（9° / 顯示 3）、<code>△ / ✕</code> 單步微調 ±3°（顯示 ±1）</li>
+              <li>擊發乒乓球：按 <strong><code>R2</code></strong> 發射乒乓球</li>
+            </ul>
+          </li>
+          <li><strong>換裝切回夾爪車</strong>：若比賽換裝需切回夾爪車，請<strong>長按主控板 <code>A</code> 鍵滿 1.0 秒</strong>放開（短按無作用，防止碰撞誤觸）。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 第三區塊：賽場重要規則與處分提醒 -->
+  <section class="rg-section">
+    <h2>三、賽場重要規範與安全提醒</h2>
+    <div class="rg-callout rg-callout-warn">
+      <ul style="margin:0;padding-left:1.2rem;">
+        <li><strong>通訊中斷保護：</strong>手動操控期間若 PS3 搖桿異常斷線或訊號中斷，程式會強制執行 <code>runxyr(0, 0, 0)</code> 立即停車，底盤不會依最後速度暴衝。請選手保持在距場地 2 公尺內操作。</li>
+        <li><strong>調參斷電保存：</strong>在模式 0 透過方向鍵調整 P1～P7 僅更新 RAM 記憶體；調完數值若需關機，請單按一下主控板 <code>A</code> 鍵（或按 <code>START</code> / <code>SELECT+R1</code>），確保數值已寫入 EEPROM/NVS Flash。</li>
+        <li><strong>主控板防誤觸：</strong>夾爪車處於模式 1（自動化）、模式 2（完成鎖車）與模式 3（手動操控）時，主控板 A、B 實體按鍵完全被忽略，不必擔心碰撞導致跳出或改寫記憶。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

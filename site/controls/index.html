@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>按鍵操作總表與 OLED 模擬器｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">調車 / 按鍵總表與模擬器</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">操作指南 · 實體按鍵 ＆ 搖桿功能全覽</p>
+    <h1>按鍵操作總表 ＆ 互動式 OLED 模擬器</h1>
+    <p class="rg-dek">完整收錄 PS3 藍牙搖桿依車種與狀態的 5 欄操作對照、TuBit V2 主控板實體按鍵（A / B / A+B）放開結算與防誤觸機制，並提供現場手機可直接試按練習的即時 OLED 互動模擬器。</p>
+  </header>
+
+  <!-- 第一區塊：互動式 OLED 螢幕、A+B 配對與調參模擬器 -->
+  <section class="rg-section">
+    <h2>一、互動式 OLED 螢幕、A+B 搖桿配對與調參模擬器 (v2.2)</h2>
+    <div class="rg-grid-2">
+      <div class="rg-sim-box">
+        <div class="rg-oled-frame">
+          <div class="rg-oled-caption">TuBit V2 128×64 OLED 模擬畫面（SH1106G）</div>
+          <div class="rg-oled-screen">
+            <div class="rg-oled-line1" id="oled1">A:CLAW 1.FWD</div>
+            <div class="rg-oled-line2" id="oled2">68</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="rg-sim-group-title">① 主控板實體按鍵（放開才結算；夾爪模式 1/2/3 鎖定忽略）</div>
+          <div class="rg-sim-buttons">
+            <button type="button" class="rg-sim-btn rg-sim-btn-a" onclick="pressA()">單按 A（模式0夾爪車／配對+1）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-a" onclick="pressALong()">⏱ 長按 A 1 秒（發射車切回夾爪車）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-b" onclick="pressB()">單按 B（模式0切發射車／配對+10）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-ab" onclick="pressAB()">同時按 A+B（長按≥1.5s進配對／確認組別）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-warn" onclick="triggerPairTimeout()">⏱ 模擬配對 30 秒逾時取消</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="rg-sim-group-title">② PS3 搖桿調參按鍵（夾爪模式 0 可調 P1~P7；L2+R2 還原預設值）</div>
+          <div class="rg-sim-buttons">
+            <button type="button" class="rg-sim-btn" onclick="pressLeft()">◀ 左鍵（上一段）</button>
+            <button type="button" class="rg-sim-btn" onclick="pressRight()">▶ 右鍵（下一段）</button>
+            <button type="button" class="rg-sim-btn" onclick="pressUp()">▲ 上鍵（+1 cm／仰角高 45°）</button>
+            <button type="button" class="rg-sim-btn" onclick="pressDown()">▼ 下鍵（-1 cm／仰角低 9°）</button>
+            <button type="button" class="rg-sim-btn" onclick="pressTri()">△（+2 cm／仰角步進 +3°）</button>
+            <button type="button" class="rg-sim-btn" onclick="pressCross()">✕（-2 cm／仰角步進 -3°）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-warn" onclick="pressL2R2()">L2 + R2（還原預設 RESET!）</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="rg-sim-group-title">③ 比賽流程控制鍵（START 自動化／SELECT+START 中止回模式 0／長按 START 1 秒回模式 0）</div>
+          <div class="rg-sim-buttons">
+            <button type="button" class="rg-sim-btn rg-sim-btn-start" onclick="pressStart()">START（模式 0 啟動自動化）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-warn" onclick="pressSelectStart()">SELECT + START（自動化緊急中止回模式 0）</button>
+            <button type="button" class="rg-sim-btn" onclick="pressLongStart()">⏱ 長按 START 1 秒（模式 2/3 回模式 0）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-select" onclick="pressSelectR1()">SELECT + R1（模式 0 直接進手動）</button>
+            <button type="button" class="rg-sim-btn rg-sim-btn-select" onclick="pressSelect()">單按 SELECT（僅模式 2 解鎖手動）</button>
+          </div>
+        </div>
+
+        <div class="rg-sim-status" id="simDesc">
+          <b>目前狀態：</b>【A 車：夾爪車・模式 0 待命調參】底盤已鎖定。正在檢視 <b>P1 = 68 cm</b>（預設 68 cm）。按 <b>START</b> 存檔跑自動化，或按 <b>SELECT+R1</b> 存檔直接進手動！目前 MAC：<code>20:00:00:01:45:63</code>
+        </div>
+      </div>
+
+      <div>
+        <h3>選手現場操作 5 步驟口訣</h3>
+        <ol style="padding-left:1.25rem;margin:0.5rem 0 1rem;">
+          <li><b>更換搖桿免電腦配對（A+B 鍵）</b>：
+            <ul>
+              <li><b>開機 3 秒配對視窗</b>：開機顯示 <code>A+B:SET PS3 MAC</code> 的 3 秒內按下 <b>A+B</b> 放開即進入配對；開機後在<b>夾爪車模式 0</b> 或<b>發射車</b>下<b>長按 A+B 滿 1.5 秒</b>亦可進入。</li>
+              <li>依序設定 G4 → G5 → G6：單按 <b>B 鍵 = 十位數 +1</b>、單按 <b>A 鍵 = 個位數 +1</b>，再同時按 <b>A+B 鍵 = 確認該組</b>（放開才結算，不連加）。</li>
+              <li><b>30 秒逾時取消</b>：任一組 30 秒不按鍵自動顯示 <code>PAIR CANCEL</code> 並還原進入前的舊 MAC。</li>
+              <li><b>完成自動重開機</b>：完成 G6 後寫入 EEPROM/NVS，顯示 <code>PS3 MAC SAVED!</code> 1 秒後呼叫 <code>ESP.restart()</code> 重新開機套用。</li>
+            </ul>
+          </li>
+          <li><b>選擇車種（主控板 A 或 B 鍵，自動記憶）</b>：
+            <ul>
+              <li>在夾爪車模式 0 單按 <b>B 鍵</b> 切換為發射車；在發射車需<b>長按 A 鍵滿 1.0 秒</b>放開才切回夾爪車（防誤觸保護）。</li>
+              <li><b>比賽進行中（夾爪模式 1、2、3）完全忽略主控板按鍵</b>。</li>
+            </ul>
+          </li>
+          <li><b>上場前微調路徑參數</b>：在模式 0 用 <code>◀ / ▶</code> 切換 <code>P1~P7</code>，用 <code>▲ / ▼</code> 微調 <code>±1 cm</code>、<code>△ / ✕</code> 微調 <code>±2 cm</code>；按 <code>L2 + R2</code> 還原預設值（顯示 <code>RESET!</code> 0.5 秒）。</li>
+          <li><b>開賽啟動與緊急中止</b>：
+            <ul>
+              <li><b>機器人 A（自動化）</b>：按 <code>START</code> 自動儲存參數並啟動自動化。途中若遇狀況可按 <code>SELECT + START</code> 緊急中止（顯示 <code>AUTO ABORT / READY AGAIN</code> 並自動回<b>模式 0</b>）。避免誤入模式 3 手動違規，經裁判同意將車放回出發區後再按 <code>START</code> 重新執行。</li>
+              <li><b>機器人 B（手動組）</b>：在模式 0 按 <code>SELECT + R1</code> 儲存參數並直接進入手動模式。</li>
+            </ul>
+          </li>
+          <li><b>退回調參</b>：在模式 2 或模式 3 <b>長按 START 滿 1 秒</b>（短按無作用）退回模式 0。L1 僅負責張開夾爪，不與切換模式共用按鍵。</li>
+        </ol>
+        <p><a class="rg-btn" href="pairing.html">查看詳細搖桿 MAC 配對教學（A+B 逐步圖解） →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二區塊：PS3 搖桿完整按鍵總表（依車種 × 模式） -->
+  <section class="rg-section">
+    <h2>二、PS3 搖桿完整按鍵總表（依車種 × 模式）</h2>
+    <p>PS3 藍牙搖桿在不同車種與模式下之按鍵動作定義如下：</p>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th style="min-width:110px;">PS3 按鍵</th>
+            <th style="min-width:160px;">夾爪車・模式 0<br>（待命調參）</th>
+            <th style="min-width:140px;">夾爪車・模式 1<br>（自動化執行中）</th>
+            <th style="min-width:160px;">夾爪車・模式 2<br>（自動化完成鎖車）</th>
+            <th style="min-width:170px;">夾爪車・模式 3<br>（夾爪全手動）</th>
+            <th style="min-width:160px;">發射車<br>（carType = 1）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>左搖桿<br><code>LX / LY</code></b></td>
+            <td>底盤鎖定（<code>0, 0, 0</code>）</td>
+            <td>自動化移動控制中</td>
+            <td>底盤鎖定（<code>0, 0, 0</code>）</td>
+            <td>車體全向平移移動<br>（前後左右 <code>LX, -LY</code>）</td>
+            <td>車體全向平移移動<br>（前後左右 <code>LX, -LY</code>）</td>
+          </tr>
+          <tr>
+            <td><b>右搖桿<br><code>RX</code></b></td>
+            <td>底盤鎖定</td>
+            <td>自動化移動控制中</td>
+            <td>底盤鎖定</td>
+            <td>車體全速原地旋轉<br>（<code>RX</code>）</td>
+            <td>車體精準慢速旋轉<br>（<code>RX / 3</code>）</td>
+          </tr>
+          <tr>
+            <td><b>方向鍵<br><code>← / →</code></b></td>
+            <td>切換調參段落<br>（<code>P1 ↔ P7</code> 循環）</td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>手臂水平一鍵旋轉<br>左轉 <code>125°</code>／右轉 <code>55°</code>（直接轉到定位）</td>
+            <td>發射台水平一鍵旋轉<br>左轉 <code>135°</code>／右轉 <code>45°</code>（直接轉到定位）</td>
+          </tr>
+          <tr>
+            <td><b>方向鍵<br><code>↑ / ↓</code></b></td>
+            <td>當前段落距離微調<br><code>+1 cm</code> / <code>-1 cm</code></td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>手臂垂直一鍵升降<br>最高 <code>65°</code>／最低 <code>10°</code>（直接轉到定位）</td>
+            <td>發射仰角一鍵切換<br>高 <code>45°</code>（步數 15）／低 <code>9°</code>（步數 3）（直接轉到定位）</td>
+          </tr>
+          <tr>
+            <td><b><code>△ / ✕</code></b></td>
+            <td>當前段落距離微調<br><code>+2 cm</code> / <code>-2 cm</code></td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>手臂垂直微調<br>微升 <code>+0.1°</code>／微降 <code>-0.1°</code></td>
+            <td>發射仰角單步微調<br>微升 <code>+3°</code>（顯示 +1）／微降 <code>-3°</code>（顯示 -1）（含 0.3s 防連跳鎖定）</td>
+          </tr>
+          <tr>
+            <td><b><code>□ / ○</code></b></td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>手臂水平微調<br>微左 <code>+0.1°</code>／微右 <code>-0.1°</code></td>
+            <td>發射台水平微調<br>微左 <code>+0.1°</code>／微右 <code>-0.1°</code></td>
+          </tr>
+          <tr>
+            <td><b><code>L1</code></b></td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td><b>夾爪張開</b><br>（角度 <code>80°</code>，直接轉到定位）</td>
+            <td>車體定速<b>左移</b><br>（角度 <code>180°</code>，速度 <code>100</code>）</td>
+          </tr>
+          <tr>
+            <td><b><code>R1</code></b></td>
+            <td>搭配 <code>SELECT</code> 鍵<br>（<code>SELECT + R1</code> 存檔進手動）</td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td><b>夾爪夾緊</b><br>（角度 <code>150°</code>，直接轉到定位）</td>
+            <td>車體定速<b>右移</b><br>（角度 <code>0°</code>，速度 <code>100</code>）</td>
+          </tr>
+          <tr>
+            <td><b><code>L2</code></b></td>
+            <td>搭配 <code>R2</code> 鍵<br>（<code>L2 + R2</code> 還原預設值）</td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>車體<b>快速後退</b><br>（角度 <code>-90°</code>，速度 <code>255</code>）</td>
+            <td>車體<b>快速後退</b><br>（角度 <code>-90°</code>，速度 <code>255</code>）</td>
+          </tr>
+          <tr>
+            <td><b><code>R2</code></b></td>
+            <td>搭配 <code>L2</code> 鍵<br>（<code>L2 + R2</code> 還原預設值）</td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td>手臂水平回正置中<br>（角度 <code>90°</code>，直接轉到定位）</td>
+            <td><b>發射乒乓球</b><br>（呼叫 <code>PPGUN_launch()</code>）</td>
+          </tr>
+          <tr>
+            <td><b><code>START</code></b></td>
+            <td><b>儲存 P1~P7 並啟動自動化</b><br>（進入模式 1）</td>
+            <td>搭配 <code>SELECT</code> 鍵<br>（<code>SELECT + START</code> 緊急中止回模式 0）</td>
+            <td><b>長按滿 1 秒回模式 0</b><br>（短按無作用）</td>
+            <td><b>長按滿 1 秒先停車並回模式 0</b><br>（短按無作用）</td>
+            <td>無作用</td>
+          </tr>
+          <tr>
+            <td><b><code>SELECT</code></b></td>
+            <td>搭配 <code>R1</code> 鍵<br>（<code>SELECT + R1</code> 儲存 P1~P7 直接進模式 3）</td>
+            <td>搭配 <code>START</code> 鍵<br>（<code>SELECT + START</code> 緊急中止回模式 0）</td>
+            <td><b>單按解鎖進入模式 3</b><br>（手動操控）</td>
+            <td>無作用（已在模式 3）</td>
+            <td>無作用</td>
+          </tr>
+          <tr>
+            <td><b>搖桿斷線時</b></td>
+            <td>底盤保持 <code>0, 0, 0</code></td>
+            <td>依阻塞式 S-Curve 執行完當前段落</td>
+            <td>底盤保持 <code>0, 0, 0</code></td>
+            <td><b>強制 <code>runxyr(0, 0, 0)</code> 自動停車</b></td>
+            <td><b>強制 <code>runxyr(0, 0, 0)</code> 自動停車</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第三區塊：主控板實體按鍵（A / B / A+B）允許時機與按住秒數表 -->
+  <section class="rg-section">
+    <h2>三、主控板實體按鍵（A / B / A+B）允許時機與按住秒數表</h2>
+    <div class="rg-callout">
+      <b>主控板實體按鍵核心防護機制：</b>
+      <ul style="margin:0.4rem 0 0;padding-left:1.25rem;">
+        <li><b>按下瞬間底盤煞停</b>：主迴圈偵測到 Button A 或 Button B 按下的瞬間，會先立即呼叫 <code>runxyr(0, 0, 0)</code> 停車，避免發射車長按 A 鍵 1.0 秒期間依照前一刻速度慣性滑行。</li>
+        <li><b>放開才完整結算機制</b>：以每 20ms（0.02 秒）輪詢一次並累加計數。輪詢期間只要曾按過 A 就記錄，曾按過 B 就記錄，直到雙鍵完全放開才進行結算：
+          <ul>
+            <li>放開時 <code>曾按 A 且 曾按 B</code> → 結果 3（同時按 A+B）</li>
+            <li>放開時 <code>僅曾按 A</code> → 結果 1（單按 A）</li>
+            <li>放開時 <code>僅曾按 B</code> → 結果 2（單按 B）</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th style="min-width:140px;">所在狀態</th>
+            <th style="min-width:180px;">單按 A 鍵（結果 1）</th>
+            <th style="min-width:180px;">單按 B 鍵（結果 2）</th>
+            <th style="min-width:200px;">同時按 A+B 鍵（結果 3）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>開機 3 秒視窗</b></td>
+            <td>無作用</td>
+            <td>無作用</td>
+            <td><b>不限按住秒數</b>，放開即進入配對精靈</td>
+          </tr>
+          <tr>
+            <td><b>夾爪車・模式 0<br>（待命調參）</b></td>
+            <td>重新設為夾爪車模式 0、寫入 EEPROM/NVS、重新初始化夾爪機構</td>
+            <td><b>立即切換為發射車</b><br>（寫入 EEPROM/NVS、初始化發射器、顯示 <code>B:GUN ANGLE / 0</code>）</td>
+            <td>需按住滿 <b>1.5 秒</b>（≥75 ticks）放開才進入配對精靈</td>
+          </tr>
+          <tr>
+            <td><b>夾爪車・模式 1 / 2 / 3<br>（比賽進行中）</b></td>
+            <td><b>完全忽略</b>（防碰撞誤觸）</td>
+            <td><b>完全忽略</b>（防碰撞誤觸）</td>
+            <td><b>完全忽略</b>（防碰撞誤觸）</td>
+          </tr>
+          <tr>
+            <td><b>發射車<br>（carType = 1）</b></td>
+            <td>需按住滿 <b>1.0 秒</b>（≥50 ticks）放開才切回夾爪車模式 0（短按忽略防誤觸）</td>
+            <td>無作用</td>
+            <td>需按住滿 <b>1.5 秒</b>（≥75 ticks）放開才進入配對精靈</td>
+          </tr>
+          <tr>
+            <td><b>配對精靈<br>（G4 ～ G6）</b></td>
+            <td>該組<b>個位數 +1</b>（<code>0~9</code> 循環）</td>
+            <td>該組<b>十位數 +1</b>（<code>0~9</code> 循環，畫面標示 <code>B+10</code>）</td>
+            <td><b>確認該組數值</b><br>（G4 → G5 → G6 → 存檔並自動重啟）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+<script>
+  /* --- 互動式 OLED 螢幕模擬器腳本 --- */
+  let carType = 0;   // 0: 夾爪車, 1: 發射車
+  let mode = 0;      // 0: 待命調參, 1: 自動化中, 2: 完成鎖車, 3: 手動
+  let pIdx = 0;      // 0 ~ 6 對應 P1 ~ P7
+  let gunAngle = 0;  // 發射車仰角步數
+  let pairStep = 0;  // 0: 一般, 1: G4, 2: G5, 3: G6
+  let lastAutoText = "AUTO DONE!";
+  let autoTimer = null;
+
+  const params = [
+    { name: "P1", def: 68, val: 68, label: "A:CLAW 1.FWD" },
+    { name: "P2", def: 19, val: 19, label: "A:CLAW 2.LEFT" },
+    { name: "P3", def: 28, val: 28, label: "A:CLAW 3.FWD-GEAR" },
+    { name: "P4", def: 24, val: 24, label: "A:CLAW 4.RIGHT" },
+    { name: "P5", def: 9,  val: 9,  label: "A:CLAW 5.FWD" },
+    { name: "P6", def: 43, val: 43, label: "A:CLAW 6.RIGHT" },
+    { name: "P7", def: 59, val: 59, label: "A:CLAW 7.FWD-PLAT" }
+  ];
+
+  let mac10 = [0, 4, 6];
+  let mac1  = [1, 5, 3];
+  let bak10 = [0, 4, 6];
+  let bak1  = [1, 5, 3];
+
+  function getMacStr() {
+    return `20:00:00:${mac10[0]}${mac1[0]}:${mac10[1]}${mac1[1]}:${mac10[2]}${mac1[2]}`;
+  }
+
+  function render() {
+    const l1 = document.getElementById("oled1");
+    const l2 = document.getElementById("oled2");
+    const desc = document.getElementById("simDesc");
+
+    if (pairStep >= 1 && pairStep <= 3) {
+      const gNum = pairStep + 3;
+      l1.textContent = `MAC G${gNum}(A+1 B+10)`;
+      l2.textContent = getMacStr();
+      desc.innerHTML = `<b>【PS3 搖桿 MAC 配對模式 — 第 ${gNum} 組 (G${gNum})】</b><br>單按 <b>B 鍵 = 十位數 +1</b>、單按 <b>A 鍵 = 個位數 +1</b>（放開結算不連加），再按 <b>同時按 A+B</b> 確認組別；若 30 秒無按鍵自動取消並恢復進入前的原 MAC。`;
+      return;
+    }
+
+    if (carType === 1) {
+      l1.textContent = "B:GUN ANGLE";
+      l2.textContent = String(gunAngle);
+      desc.innerHTML = `<b>目前狀態：</b>【B 車：發射車模式】全手動射擊控制中。主控板需<b>長按 A 滿 1.0 秒</b>才切回夾爪車；長按 A+B 滿 1.5 秒進配對。目前 MAC：<code>${getMacStr()}</code>`;
+      return;
+    }
+
+    if (mode === 0) {
+      const p = params[pIdx];
+      l1.textContent = p.label;
+      l2.textContent = String(p.val);
+      desc.innerHTML = `<b>目前狀態：</b>【A 車：夾爪車・模式 0 待命調參】底盤已鎖定。正在檢視 <b>${p.name} = ${p.val} cm</b>（預設 ${p.def} cm）。按 <b>START</b> 存檔跑自動化，或按 <b>SELECT+R1</b> 存檔直接進手動！目前 MAC：<code>${getMacStr()}</code>`;
+    } else if (mode === 1) {
+      l1.textContent = "A:CLAW AUTO";
+      l2.textContent = "RUNNING...";
+      desc.innerHTML = `<b>目前狀態：</b>【模式 1：執行全國賽自動化中...】主控板按鍵已鎖定忽略。每段移動間檢查 <b>SELECT + START</b>，按下可立即緊急中止！`;
+    } else if (mode === 2) {
+      l1.textContent = lastAutoText;
+      l2.textContent = "PRESS SELECT";
+      desc.innerHTML = `<b>目前狀態：</b>【模式 2：自動化完成鎖車】底盤已鎖定且主控板按鍵忽略。請經裁判確認後<b>單按 SELECT</b> 解鎖手動（或<b>長按 START 1 秒</b>回模式 0，短按無作用）。`;
+    } else if (mode === 3) {
+      l1.textContent = "A:CLAW MODE";
+      l2.textContent = "MANUAL";
+      desc.innerHTML = `<b>目前狀態：</b>【模式 3：夾爪全手動模式】主控板按鍵已鎖定忽略防誤觸。<b>長按 START 1 秒</b>會先停車並退回模式 0（短按無作用）；L1 仍是張開夾爪。`;
+    }
+  }
+
+  function isMainboardLocked() {
+    if (pairStep === 0 && carType === 0 && (mode === 1 || mode === 2 || mode === 3)) {
+      document.getElementById("simDesc").innerHTML = `⚠ <b>比賽防誤觸保護生效：</b>目前處於【夾爪車 模式 ${mode}】，主控板 A / B / A+B 按鍵已完全忽略！`;
+      return true;
+    }
+    return false;
+  }
+
+  function pressAB() {
+    if (isMainboardLocked()) return;
+    if (pairStep === 0) {
+      bak10 = [...mac10];
+      bak1  = [...mac1];
+      mac10 = [0, 0, 0];
+      mac1  = [0, 0, 0];
+      pairStep = 1;
+      render();
+    } else if (pairStep === 1 || pairStep === 2) {
+      pairStep += 1;
+      render();
+    } else if (pairStep === 3) {
+      pairStep = 0;
+      document.getElementById("oled1").textContent = "PS3 MAC SAVED!";
+      document.getElementById("oled2").textContent = getMacStr();
+      document.getElementById("simDesc").innerHTML = `<b>配對完成！</b>已將新 MAC <code>${getMacStr()}</code> 寫入 EEPROM/NVS，1 秒後執行 <code>ESP.restart()</code> 自動重新開機套用...`;
+      setTimeout(() => {
+        document.getElementById("oled1").textContent = "A+B:SET PS3 MAC";
+        document.getElementById("oled2").textContent = getMacStr();
+        document.getElementById("simDesc").innerHTML = `<b>[ESP.restart() 重新開機中]</b> 開機 3 秒配對視窗顯示目前記憶的 MAC：<code>${getMacStr()}</code>...`;
+        setTimeout(() => { mode = 0; render(); }, 900);
+      }, 900);
+    }
+  }
+
+  function triggerPairTimeout() {
+    if (pairStep >= 1 && pairStep <= 3) {
+      pairStep = 0;
+      mac10 = [...bak10];
+      mac1  = [...bak1];
+      document.getElementById("oled1").textContent = "PAIR CANCEL";
+      document.getElementById("oled2").textContent = "RESTORED";
+      document.getElementById("simDesc").innerHTML = `<b>⏱ 30 秒無按鍵逾時取消：</b>已恢復進入前的原 MAC <code>${getMacStr()}</code> 且不寫入 EEPROM，1 秒後返回原畫面...`;
+      setTimeout(() => { render(); }, 900);
+    }
+  }
+
+  function pressA() {
+    if (isMainboardLocked()) return;
+    if (pairStep >= 1 && pairStep <= 3) {
+      const idx = pairStep - 1;
+      mac1[idx] = (mac1[idx] + 1) % 10;
+      render();
+      return;
+    }
+    if (carType === 1) {
+      // 實機上發射車要按住 A 滿 1 秒才會切回夾爪車，短按不會有反應
+      render();
+      document.getElementById("simDesc").innerHTML += "<br>⚠ 發射車模式下<b>短按 A 沒有作用</b>：要按住 A 滿 1 秒才會切回夾爪車（防止比賽中誤觸）。";
+      return;
+    }
+    carType = 0; mode = 0; render();
+  }
+
+  function pressALong() {
+    if (isMainboardLocked()) return;
+    if (pairStep >= 1 && pairStep <= 3) {
+      // 配對精靈中按住 A 一樣只算個位 +1（放開才結算）
+      pressA();
+      return;
+    }
+    carType = 0; mode = 0; render();
+  }
+
+  function pressB() {
+    if (isMainboardLocked()) return;
+    if (pairStep >= 1 && pairStep <= 3) {
+      const idx = pairStep - 1;
+      mac10[idx] = (mac10[idx] + 1) % 10;
+      render();
+      return;
+    }
+    if (carType === 0 && mode === 0) {
+      carType = 1; gunAngle = 0; render();
+    }
+  }
+
+  function pressRight() {
+    if (pairStep === 0 && carType === 0 && mode === 0) { pIdx = (pIdx + 1) % 7; render(); }
+  }
+  function pressLeft() {
+    if (pairStep === 0 && carType === 0 && mode === 0) { pIdx = (pIdx + 6) % 7; render(); }
+  }
+  function pressUp() {
+    if (pairStep !== 0) return;
+    if (carType === 0 && mode === 0) { params[pIdx].val += 1; render(); }
+    else if (carType === 1) { gunAngle = 15; render(); }
+  }
+  function pressDown() {
+    if (pairStep !== 0) return;
+    if (carType === 0 && mode === 0) { params[pIdx].val -= 1; render(); }
+    else if (carType === 1) { gunAngle = 3; render(); }
+  }
+  function pressTri() {
+    if (pairStep !== 0) return;
+    if (carType === 0 && mode === 0) { params[pIdx].val += 2; render(); }
+    else if (carType === 1) { gunAngle += 1; render(); }
+  }
+  function pressCross() {
+    if (pairStep !== 0) return;
+    if (carType === 0 && mode === 0) { params[pIdx].val -= 2; render(); }
+    else if (carType === 1) { gunAngle -= 1; render(); }
+  }
+  function pressL2R2() {
+    if (pairStep === 0 && carType === 0 && mode === 0) {
+      params.forEach(p => p.val = p.def);
+      document.getElementById("oled1").textContent = "PARAM RESET";
+      document.getElementById("oled2").textContent = "RESET!";
+      document.getElementById("simDesc").innerHTML = `<b>已按下 L2 + R2：</b>全部 P1~P7 已還原為預設值，OLED 顯示 <code>RESET!</code> 0.5 秒...`;
+      setTimeout(() => { render(); }, 600);
+    }
+  }
+  function pressStart() {
+    if (pairStep === 0 && carType === 0) {
+      if (mode === 0) {
+        mode = 1;
+        render();
+        if (autoTimer) clearTimeout(autoTimer);
+        autoTimer = setTimeout(() => {
+          if (mode === 1) {
+            lastAutoText = "AUTO DONE!";
+            mode = 2;
+            render();
+          }
+        }, 2200);
+      } else if (mode === 2 || mode === 3) {
+        document.getElementById("simDesc").innerHTML = `⚠ <b>防誤觸保護：</b>在模式 ${mode} 短按 START 無任何作用！需<b>長按 START 滿 1 秒</b>才會切回模式 0。`;
+      }
+    }
+  }
+  function pressSelectStart() {
+    if (pairStep === 0 && carType === 0 && mode === 1) {
+      if (autoTimer) clearTimeout(autoTimer);
+      mode = 0; // 中止後回模式 0（非模式 2），底盤鎖定、保留 P1~P7
+      document.getElementById("oled1").textContent = "AUTO ABORT";
+      document.getElementById("oled2").textContent = "READY AGAIN";
+      document.getElementById("simDesc").innerHTML = `<b>自動化緊急中止：</b>已煞停底盤並退回<b>【模式 0 待命調參】</b>，避免誤入模式 3 手動。請經裁判同意後將車輛放回出發區，再按 <b>START</b> 重新執行自動化。1 秒後刷新回 P 參數畫面...`;
+      setTimeout(() => {
+        render();
+      }, 1000);
+    }
+  }
+  function pressLongStart() {
+    if (pairStep === 0 && carType === 0 && (mode === 2 || mode === 3)) {
+      mode = 0;
+      render();
+      document.getElementById("simDesc").innerHTML = `<b>長按 START 滿 1 秒：</b>已退回<b>【模式 0 待命調參】</b>。L1 僅負責張開夾爪，不與切換模式共用按鍵。放開 START 後不會誤啟動自動化。`;
+    }
+  }
+  function pressSelectR1() {
+    if (pairStep === 0 && carType === 0 && mode === 0) {
+      mode = 3;
+      render();
+    }
+  }
+  function pressSelect() {
+    if (pairStep === 0 && carType === 0) {
+      if (mode === 2) {
+        mode = 3;
+        render();
+      } else if (mode === 0) {
+        document.getElementById("simDesc").innerHTML = `⚠ <b>防誤觸保護：</b>在模式 0 單按 SELECT 不會進手動（避免機器人 A 誤觸違規）！若為機器人 B 要直接進手動，請按 <b>SELECT + R1</b>。`;
+      }
+    }
+  }
+</script>
+</body>
+</html>

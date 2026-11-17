@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>燒錄＆EEPROM｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">技術 / 燒錄與 EEPROM 位址</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">FIRMWARE BUILD · EEPROM &amp; NVS MEMORY MAP</p>
+    <h1>燒錄步驟與斷電記憶配置（.tb / .ino）</h1>
+    <p class="rg-dek">說明兔比積木檔（.tb）與 C++ 原始碼（.ino）的差異、兩種燒錄方式（都在鴻兔的線上平台完成，電腦不必安裝函式庫）、EEPROM 位址表與 NVS 鍵名表。</p>
+  </header>
+
+  <!-- 第一區塊：.tb 積木版 vs. .ino 程式碼版差異比較表 -->
+  <section class="rg-section" id="tb-vs-ino">
+    <h2>一、<code>.tb</code> 積木版 vs. <code>.ino</code> 程式碼版差異比較表</h2>
+    <p><code>發射與夾爪含全國賽自動化整合版_v2.2.tb</code> 與 <code>發射與夾爪含全國賽自動化_斷電記憶版_v2.2.ino</code> 的<strong>外部行為、按鍵邏輯與狀態機流程一致</strong>，兩者的差異僅在於底層實作方式與編譯工具：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th><code>.tb</code> 積木版</th>
+            <th><code>.ino</code> 程式碼版</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>對應檔案名稱</strong></td>
+            <td><code>發射與夾爪含全國賽自動化整合版_v2.2.tb</code></td>
+            <td><code>發射與夾爪含全國賽自動化_斷電記憶版_v2.2.ino</code></td>
+          </tr>
+          <tr>
+            <td><strong>開發與燒錄工具</strong></td>
+            <td>瀏覽器開啟<strong>兔比積木</strong>（<a href="https://tubitblock.trgreat.com/" target="_blank" rel="noopener">tubitblock.trgreat.com</a>），載入 <code>.tb</code> 後按「上傳」。由鴻兔的伺服器編譯，再透過 USB 燒錄。</td>
+            <td>瀏覽器開啟<strong>鴻兔線上 Arduino IDE</strong>（<a href="https://tubitblock.trgreat.com/arduino-ide.html" target="_blank" rel="noopener">arduino-ide.html</a>），開啟 <code>.ino</code> 後按「編譯並燒錄」。編譯所需的函式庫都已裝在鴻兔伺服器上，電腦不必另外安裝。</td>
+          </tr>
+          <tr>
+            <td><strong>斷電記憶底層 API</strong></td>
+            <td>透過「插入源代碼」積木引入 <code>&lt;EEPROM.h&gt;</code>，配置 <code>EEPROM.begin(32)</code>，使用位址 <code>0 ~ 15</code> 搭配雙校驗標記（<code>0xA5</code>、<code>0xA7</code>）</td>
+            <td>使用 ESP32 原生 <code>&lt;Preferences.h&gt;</code>（NVS 非揮發性儲存），Namespace 設為 <code>"tubit_v2"</code>，以鍵值對（Key-Value）存取</td>
+          </tr>
+          <tr>
+            <td><strong>自動化中止檢查結構</strong></td>
+            <td>在每段 S-Curve 移動與手臂動作之間展開為 <strong>9 個獨立檢查區塊</strong>（包含 <code>P7</code> 結束後、放齒輪前的第 9 次檢查）</td>
+            <td>封裝為 <code>checkAutoAbort()</code> 函式，於各段動作前呼叫 <code>if (!checkAutoAbort())</code> 判斷</td>
+          </tr>
+          <tr>
+            <td><strong>藍牙延遲啟動技巧</strong></td>
+            <td>積木先呼叫 <code>ps3_controller_init("WAIT_PAIR")</code> 載入標頭檔，待 3 秒配對視窗結束後再呼叫 <code>Ps3.begin(ps3Mac.c_str())</code></td>
+            <td>直接在 3 秒配對視窗結束後呼叫 <code>Ps3.begin(ps3Mac.c_str())</code> 啟動藍牙連線</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第二區塊：.tb 版 EEPROM 位址配置表（位址 0～15） -->
+  <section class="rg-section" id="eeprom-map">
+    <h2>二、<code>.tb</code> 積木版 EEPROM 位址配置表（位址 0～15）</h2>
+    <p><code>.tb</code> 積木版於開機時呼叫 <code>EEPROM.begin(32)</code>，共使用前 16 個 Byte（位址 <code>0 ~ 15</code>）儲存搖桿 MAC、車種與 <code>P1 ~ P7</code> 路徑參數。因 EEPROM 每個位址為無號數 <code>uint8_t (0 ~ 255)</code>，帶正負號的 <code>P1 ~ P7</code> 採用 <strong><code>+128</code> 偏移編碼</strong>儲存：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>EEPROM 位址</th>
+            <th>儲存變數</th>
+            <th>型態與換算公式</th>
+            <th>合法範圍與校驗防呆機制</th>
+            <th>寫入時機（含 <code>EEPROM.commit()</code>）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>0</code></td>
+            <td><code>mac4t</code>（第 4 組十位）</td>
+            <td><code>uint8_t</code> (<code>0 ~ 9</code>)</td>
+            <td rowspan="6">開機檢查位址 <code>15</code> 必須為 <code>0xA5</code>（十進位 <code>165</code>），且位址 <code>0 ~ 5</code> 讀出值皆 <code>&lt;= 9</code>；若任一條件不符，<code>mac4t..mac6o</code> 全部還原預設 <code>0, 1, 4, 5, 6, 3</code>（即 <code>20:00:00:01:45:63</code>）</td>
+            <td rowspan="6">配對精靈完成第 6 組（<code>G6</code>）按下 <code>A + B</code> 確認時寫入位址 <code>0 ~ 5</code> 與位址 <code>15</code>，執行 <code>EEPROM.commit()</code> 後呼叫 <code>ESP.restart()</code> 重開機</td>
+          </tr>
+          <tr>
+            <td><code>1</code></td>
+            <td><code>mac4o</code>（第 4 組個位）</td>
+            <td><code>uint8_t</code> (<code>0 ~ 9</code>)</td>
+          </tr>
+          <tr>
+            <td><code>2</code></td>
+            <td><code>mac5t</code>（第 5 組十位）</td>
+            <td><code>uint8_t</code> (<code>0 ~ 9</code>)</td>
+          </tr>
+          <tr>
+            <td><code>3</code></td>
+            <td><code>mac5o</code>（第 5 組個位）</td>
+            <td><code>uint8_t</code> (<code>0 ~ 9</code>)</td>
+          </tr>
+          <tr>
+            <td><code>4</code></td>
+            <td><code>mac6t</code>（第 6 組十位）</td>
+            <td><code>uint8_t</code> (<code>0 ~ 9</code>)</td>
+          </tr>
+          <tr>
+            <td><code>5</code></td>
+            <td><code>mac6o</code>（第 6 組個位）</td>
+            <td><code>uint8_t</code> (<code>0 ~ 9</code>)</td>
+          </tr>
+          <tr>
+            <td><code>6</code></td>
+            <td><code>carType</code>（車種）</td>
+            <td><code>uint8_t</code> (<code>0</code> 或 <code>1</code>)</td>
+            <td>開機直接讀取 <code>EEPROM.read(6)</code>；若讀出值 <code>&gt; 1</code>（含未初始化 <code>0xFF = 255</code>），自動還原為 <code>0</code>（夾爪車）</td>
+            <td>主控板單按 <code>A</code>（或發射車長按 <code>A</code> ≥ 1s）或單按 <code>B</code> 切換車種時寫入並 <code>EEPROM.commit()</code></td>
+          </tr>
+          <tr>
+            <td><code>7</code></td>
+            <td><code>p1</code>（第 1 段 前進）</td>
+            <td>寫入 <code>p1 + 128</code><br>讀出 <code>read(7) - 128</code></td>
+            <td>位址 <code>14</code> 為 <code>0xA7</code> 且換算後介於 <code>[-120, 120]</code>；否則還原預設值 <strong><code>68</code></strong></td>
+            <td rowspan="7">離開模式 0（按 PS3 <code>START</code> 啟動自動化，或按 <code>SELECT + R1</code> 進手動）以及按主控板 <code>A / B</code> 切換車種時，連同位址 <code>14</code> 一併寫入並呼叫 <code>EEPROM.commit()</code></td>
+          </tr>
+          <tr>
+            <td><code>8</code></td>
+            <td><code>p2</code>（第 2 段 左移）</td>
+            <td>寫入 <code>p2 + 128</code><br>讀出 <code>read(8) - 128</code></td>
+            <td>同上，超出範圍或未初始化則還原預設值 <strong><code>19</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>9</code></td>
+            <td><code>p3</code>（第 3 段 前進）</td>
+            <td>寫入 <code>p3 + 128</code><br>讀出 <code>read(9) - 128</code></td>
+            <td>同上，超出範圍或未初始化則還原預設值 <strong><code>28</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>10</code></td>
+            <td><code>p4</code>（第 4 段 右移）</td>
+            <td>寫入 <code>p4 + 128</code><br>讀出 <code>read(10) - 128</code></td>
+            <td>同上，超出範圍或未初始化則還原預設值 <strong><code>24</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>11</code></td>
+            <td><code>p5</code>（第 5 段 前進）</td>
+            <td>寫入 <code>p5 + 128</code><br>讀出 <code>read(11) - 128</code></td>
+            <td>同上，超出範圍或未初始化則還原預設值 <strong><code>9</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>12</code></td>
+            <td><code>p6</code>（第 6 段 右移）</td>
+            <td>寫入 <code>p6 + 128</code><br>讀出 <code>read(12) - 128</code></td>
+            <td>同上，超出範圍或未初始化則還原預設值 <strong><code>43</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>13</code></td>
+            <td><code>p7</code>（第 7 段 前進）</td>
+            <td>寫入 <code>p7 + 128</code><br>讀出 <code>read(13) - 128</code></td>
+            <td>同上，超出範圍或未初始化則還原預設值 <strong><code>59</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>14</code></td>
+            <td>參數校驗標記</td>
+            <td>固定常數 <code>0xA7</code>（十進位 <code>167</code>）</td>
+            <td>讀出值不等於 <code>167</code> 時視為全新晶片未初始化，<code>p1 ~ p7</code> 全數使用預設值</td>
+            <td>與 <code>p1 ~ p7</code> 同步寫入</td>
+          </tr>
+          <tr>
+            <td><code>15</code></td>
+            <td>MAC 校驗標記</td>
+            <td>固定常數 <code>0xA5</code>（十進位 <code>165</code>）</td>
+            <td>讀出值不等於 <code>165</code> 時視為未配對過，MAC 使用預設 <code>01:45:63</code></td>
+            <td>與 <code>mac4t ~ mac6o</code> 同步寫入</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第三區塊：.ino 版 ESP32 NVS（Preferences）鍵名表 -->
+  <section class="rg-section" id="nvs-map">
+    <h2>三、<code>.ino</code> 版 ESP32 NVS（Preferences）鍵名表</h2>
+    <p><code>.ino</code> 程式碼版使用 ESP32 內建的 <code>&lt;Preferences.h&gt;</code> 函式庫，開啟命名空間（Namespace）<code>"tubit_v2"</code>，以 32 位元有號整數（<code>int32_t</code>，即 <code>prefs.getInt()</code> / <code>prefs.putInt()</code>）直接存取：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>NVS 鍵名 (Key)</th>
+            <th>資料型態</th>
+            <th>預設值</th>
+            <th>合法範圍與防呆機制</th>
+            <th>負責寫入函式與觸發時機</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>"carType"</code></td>
+            <td><code>int32_t</code><br>(<code>getInt</code> / <code>putInt</code>)</td>
+            <td><code>0</code></td>
+            <td>於 <code>loadFromNVS()</code> 讀取後檢查，若 <code>&lt; 0</code> 或 <code>&gt; 1</code> 強制還原為 <code>0</code>（夾爪車）</td>
+            <td><code>saveCarTypeToNVS()</code>：<br>主控板按 <code>A</code> 或 <code>B</code> 切換車種時呼叫</td>
+          </tr>
+          <tr>
+            <td><code>"q1"</code> ~ <code>"q7"</code></td>
+            <td><code>int32_t</code><br>(<code>getInt</code> / <code>putInt</code>)</td>
+            <td><code>68, 19, 28, 24, 9, 43, 59</code></td>
+            <td>逐一檢查，若任一鍵值 <code>&lt; -120</code> 或 <code>&gt; 120</code>，該鍵自動還原為對應之預設值</td>
+            <td><code>saveParamsToNVS()</code>：<br>離開模式 0（按 <code>START</code> 或 <code>SELECT + R1</code>）及按主控板 <code>A / B</code> 切換車種時呼叫</td>
+          </tr>
+          <tr>
+            <td><code>"mac4t"</code>, <code>"mac4o"</code>,<br><code>"mac5t"</code>, <code>"mac5o"</code>,<br><code>"mac6t"</code>, <code>"mac6o"</code></td>
+            <td><code>int32_t</code><br>(<code>getInt</code> / <code>putInt</code>)</td>
+            <td><code>0, 1, 4, 5, 6, 3</code><br>（即 <code>01:45:63</code>）</td>
+            <td>檢查六個鍵值是否皆介於 <code>0 ~ 9</code>；若任一值 <code>&lt; 0</code> 或 <code>&gt; 9</code>，六個鍵全部還原為 <code>0, 1, 4, 5, 6, 3</code></td>
+            <td><code>saveMacToNVS()</code>：<br>配對精靈完成第 6 組（G6）按 <code>A + B</code> 確認時寫入，隨後呼叫 <code>ESP.restart()</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第四區塊：燒錄步驟與函式庫說明 -->
+  <section class="rg-section" id="burn-guide">
+    <h2>四、燒錄步驟與函式庫說明</h2>
+    <p><code>.tb</code> 和 <code>.ino</code> 都在鴻兔的線上平台編譯與燒錄：程式送到鴻兔的伺服器編譯，再由瀏覽器透過 USB 燒進主控板。<strong>電腦不必安裝 TuBitBlock 軟體，也不必安裝任何函式庫。</strong>想用積木修改就用 <code>.tb</code>，想看或修改 C++ 程式就用 <code>.ino</code>，兩者的按鍵與自動化流程相同。</p>
+
+    <h3>0. 兩種方式共同的準備</h3>
+    <ul>
+      <li><strong>瀏覽器</strong>：用電腦版 <strong>Chrome</strong> 或 <strong>Edge</strong>（燒錄要用瀏覽器的序列埠功能，Safari、Firefox 與手機瀏覽器都不支援）。</li>
+      <li><strong>傳輸線</strong>：可傳資料的 USB Type-C 線（只能充電的線連不上）。</li>
+      <li><strong>Windows 第一次使用</strong>：在兔比積木右上角齒輪選「安裝驅動」，安裝 USB 驅動程式。</li>
+      <li><strong>連線時</strong>：瀏覽器會跳出裝置清單，選 <code>USB Serial</code>（Windows 顯示 <code>COMxx</code>，數字每台電腦不同）後按「連線」；詢問是否允許與裝置互動時按「允許」。</li>
+    </ul>
+
+    <h3>1. 燒錄 <code>.tb</code> 積木檔（兔比積木）</h3>
+    <ol>
+      <li><strong>開啟平台</strong>：用 Chrome 或 Edge 開啟 <a href="https://tubitblock.trgreat.com/" target="_blank" rel="noopener">tubitblock.trgreat.com</a>。</li>
+      <li><strong>選擇控制板</strong>：點上方的控制板區，選與手上相同的 <strong>TuBit V2</strong>。</li>
+      <li><strong>載入專案檔</strong>：點上方「檔案 → 從電腦載入」，選 <code>發射與夾爪含全國賽自動化整合版_v2.2.tb</code>。</li>
+      <li><strong>連線控制板</strong>：點上方「沒有連接」→「開始連線」，在瀏覽器視窗選 USB Serial 後連線。</li>
+      <li><strong>上傳</strong>：點右上角「上傳」，平台會先編譯再燒錄，等進度跑完。</li>
+      <li><strong>斷電重開機實測記憶</strong>：在夾爪車模式 0 微調一個 P 參數，再按一次主控板 <code>A</code> 鍵存檔（不要按 <code>START</code>，那會啟動自動化），接著<strong>拔除電池與 USB 斷電 10 秒後重開機</strong>，確認 OLED 顯示的參數與車種有保留。</li>
+    </ol>
+
+    <h3>2. 燒錄 <code>.ino</code> 原始碼（鴻兔線上 Arduino IDE）</h3>
+    <ol>
+      <li><strong>開啟平台</strong>：用 Chrome 或 Edge 開啟 <a href="https://tubitblock.trgreat.com/arduino-ide.html" target="_blank" rel="noopener">tubitblock.trgreat.com/arduino-ide.html</a>（兔比積木上方的「Arduino IDE」按鈕也會開到這裡）。</li>
+      <li><strong>選擇開發板</strong>：Board 選 <code>ESP32 Dev Module</code>，核心版本維持 <code>esp32:esp32 3.1.3</code>。</li>
+      <li><strong>開啟程式</strong>：按「開啟 .ino」，選 <code>發射與夾爪含全國賽自動化_斷電記憶版_v2.2.ino</code>。</li>
+      <li><strong>先編譯檢查</strong>：按「編譯」，右下角結果顯示成功再往下；失敗時下方訊息會寫出錯在哪一行。</li>
+      <li><strong>燒錄</strong>：按「選擇序列埠」連上主控板，再按「編譯並燒錄」。</li>
+      <li><strong>斷電重開機實測記憶</strong>：做法同上。</li>
+    </ol>
+
+    <div class="rg-callout rg-callout-warn">
+      <strong>⚠️ <code>.tb</code> 和 <code>.ino</code> 不要交替燒錄：</strong>兩者的斷電記憶存在不同地方（<code>.tb</code> 用 EEPROM、<code>.ino</code> 用 NVS 的 <code>tubit_v2</code>）。從其中一種換成另一種燒錄後，第一次開機會讀不到之前存的值：P1～P7 回到預設值、搖桿 MAC 回到 <code>01:45:63</code>、車種回到夾爪車。換用之後要重新配對搖桿並確認參數。
+    </div>
+
+    <h3>3. <code>.ino</code> 引用的函式庫</h3>
+    <p><code>.ino</code> 開頭引用了以下標頭檔。鴻兔線上平台的編譯伺服器都已安裝；線上 IDE <strong>不會讀取</strong>你電腦裡 Arduino 的 <code>libraries</code> 資料夾。</p>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>標頭檔名稱</th>
+            <th>用途說明</th>
+            <th>來源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;TuBitCore.h&gt;</code></td>
+            <td>TuBit V2 主控板：按鍵 <code>Button_A</code>／<code>Button_B</code>、伺服馬達、馬達</td>
+            <td rowspan="4"><span class="rg-badge rg-badge-warn">鴻兔專用庫</span> 已裝在鴻兔線上平台；不在 Arduino 官方程式庫管理員（Library Manager）裡</td>
+          </tr>
+          <tr>
+            <td><code>&lt;TuMTC_V3.h&gt;</code></td>
+            <td>MTC V3 麥克納姆輪底盤（<code>driveVectorOpen</code>、<code>moveSCurve</code>、<code>angleToXY</code>）</td>
+          </tr>
+          <tr>
+            <td><code>&lt;ATARM.h&gt;</code></td>
+            <td>機械手臂三顆伺服馬達（<code>ATARM_INIT</code>、<code>ATARM_PanSet</code>、<code>ATARM_LiftSet</code>、<code>ATARM_ClawCtrl</code>）</td>
+          </tr>
+          <tr>
+            <td><code>&lt;PPGUN.h&gt;</code></td>
+            <td>乒乓球發射器（<code>PPGUN_INIT</code>、<code>PPGUN_PanSet</code>、<code>PPGUN_HeadSet</code>、<code>PPGUN_HeadAdd</code>、<code>PPGUN_PanAdd</code>、<code>PPGUN_launch</code>）</td>
+          </tr>
+          <tr>
+            <td><code>&lt;Ps3Controller.h&gt;</code></td>
+            <td>PS3 藍牙搖桿連線與按鍵狀態（<code>Ps3.begin</code>、<code>Ps3.data</code>）</td>
+            <td>開源函式庫，已裝在鴻兔線上平台</td>
+          </tr>
+          <tr>
+            <td><code>&lt;Adafruit_GFX.h&gt;</code><br><code>&lt;Adafruit_SH110X.h&gt;</code></td>
+            <td>SH1106G 128×64 I2C OLED 顯示（位址 <code>0x3C</code>）</td>
+            <td>開源函式庫，已裝在鴻兔線上平台</td>
+          </tr>
+          <tr>
+            <td><code>&lt;Wire.h&gt;</code><br><code>&lt;Preferences.h&gt;</code></td>
+            <td>I2C 通訊與 NVS 斷電記憶（<code>.tb</code> 版則使用 <code>&lt;EEPROM.h&gt;</code>）</td>
+            <td>ESP32 開發環境（Arduino Core）本身就有</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rg-callout rg-callout-warn">
+      <strong>⚠️ 技術說明：</strong>
+      <ul>
+        <li><strong>改用電腦上的 Arduino IDE 為什麼會找不到 <code>TuBitCore.h</code>？</strong><br>
+          鴻兔的專用函式庫裝在線上平台的編譯伺服器上，電腦版 Arduino IDE 沒有這些檔案。請改用上面的鴻兔線上 Arduino IDE。</li>
+        <li><strong>為何 <code>.tb</code> 版開機時序列埠會印出 <code>Could not convert WAIT_PAIR</code>？</strong><br>
+          在兔比積木中，必須放置「初始化 PS3 搖桿」積木（<code>ps3_controller_init</code>），產生的 C++ 程式碼頂端才會引入 <code>#include &lt;Ps3Controller.h&gt;</code>。為了讓開機前 3 秒先跑 <code>A+B</code> 配對視窗、讀取 EEPROM 的 MAC 後才正式啟動藍牙，該積木刻意填入非 MAC 格式字串 <code>"WAIT_PAIR"</code> 讓它跳過首次啟動，3 秒視窗結束後再由源代碼積木呼叫 <code>Ps3.begin(ps3Mac.c_str())</code>。因此開機時序列埠出現一行 <code>Could not convert WAIT_PAIR</code> 是<strong>預期內的正常設計</strong>，不影響後續藍牙連線。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>狀態機圖｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">技術 / 狀態機流程圖</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">SYSTEM ARCHITECTURE · FINITE STATE MACHINE (v2.2)</p>
+    <h1>完整狀態機流程圖與轉換條件表</h1>
+    <p class="rg-dek">涵蓋開機 3 秒配對視窗、PS3 MAC 配對精靈、夾爪車模式 0～3 與發射車模式之所有狀態轉換、防誤觸鎖定及斷電記憶寫入時機。</p>
+  </header>
+
+  <!-- 第一區塊：完整狀態機流程圖（行內 SVG） -->
+  <section class="rg-section" id="fsm-diagram">
+    <h2>一、完整狀態機流程圖（車種 <code>carType</code> × 模式 <code>mode</code>）</h2>
+    <p>下圖完整呈現 7 個核心狀態節點與所有雙向／單向轉換路徑。圖中特別標示出兩條比賽中最常用的路徑：模式 1 按 <code>SELECT+START</code> 緊急中止直接退回模式 0，以及模式 2 與模式 3 長按 <code>START</code> 滿 1 秒退回模式 0：</p>
+
+    <p class="rg-svg-hint">← 圖較寬，手機請左右滑動查看，也可以兩指放大 →</p>
+    <div class="rg-svg-wrap rg-svg-wrap--wide" tabindex="0" role="region" aria-label="狀態機流程圖（可左右捲動）">
+      <svg viewBox="0 0 960 760" width="100%" role="img" aria-label="智創機器人程式完整狀態機流程圖">
+        <defs>
+          <marker id="rg-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+          <marker id="rg-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)"/>
+          </marker>
+          <marker id="rg-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)"/>
+          </marker>
+          <marker id="rg-arr-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger)"/>
+          </marker>
+          <marker id="rg-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-2)"/>
+          </marker>
+        </defs>
+
+        <!-- 節點 1：開機電源啟動 & 3 秒配對視窗 -->
+        <rect x="40" y="25" width="380" height="105" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+        <text x="56" y="49" font-size="14" font-weight="800" fill="var(--ink)">① 開機電源啟動 ＆ 3 秒配對視窗</text>
+        <text x="56" y="70" font-size="11.5" fill="var(--ink-2)">• 讀取 EEPROM / NVS（MAC、carType、P1~P7）</text>
+        <text x="56" y="88" font-size="11.5" fill="var(--ink-2)">• 僅初始化當前 carType 機構（避免同時佔用 S0）</text>
+        <text x="56" y="108" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--accent)">OLED: A+B:SET PS3 MAC / 20:00:00:XX:YY:ZZ (3秒)</text>
+
+        <!-- 節點 2：PS3 MAC 配對精靈 -->
+        <rect x="530" y="25" width="390" height="125" rx="8" fill="var(--card)" stroke="var(--danger)" stroke-width="2"/>
+        <text x="546" y="49" font-size="14" font-weight="800" fill="var(--danger)">② PS3 MAC 配對精靈（G4 → G5 → G6）</text>
+        <text x="546" y="70" font-size="11.5" fill="var(--ink-2)">• 底盤停止；單按 B 十位+1、單按 A 個位+1、A+B 確認該組</text>
+        <text x="546" y="88" font-size="11.5" fill="var(--ink-2)">• 30 秒無按鍵逾時：顯示 PAIR CANCEL / RESTORED 1s 回原畫面</text>
+        <text x="546" y="106" font-size="11.5" fill="var(--ink-2)">• G6 確認後寫入記憶，顯示 PS3 MAC SAVED! 1s 後 ESP.restart()</text>
+        <text x="546" y="126" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--danger)">OLED: MAC G4~G6(A+1 B+10) / 20:00:00:XX:YY:ZZ</text>
+
+        <!-- 節點 3：夾爪車・模式 0 -->
+        <rect x="40" y="235" width="400" height="120" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="56" y="260" font-size="14.5" font-weight="800" fill="var(--accent)">③ 夾爪車・模式 0（待命與搖桿調參） [carType=0, mode=0]</text>
+        <text x="56" y="282" font-size="11.5" fill="var(--ink-2)">• 底盤鎖定 runxyr(0,0,0)；主控板 A / B / A+B 按鍵有效</text>
+        <text x="56" y="300" font-size="11.5" fill="var(--ink-2)">• 搖桿 ←/→ 選 P1~P7，↑/↓ ±1cm，△/✕ ±2cm，L2+R2 還原預設 RESET!</text>
+        <text x="56" y="318" font-size="11.5" fill="var(--ink-2)">• 離開模式 0 時自動將 P1~P7 寫入 EEPROM / NVS</text>
+        <text x="56" y="338" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--accent)">OLED: A:CLAW 1.FWD ~ 7.Y7-PT / &lt;距離cm&gt;</text>
+
+        <!-- 節點 7：發射車模式 -->
+        <rect x="540" y="235" width="380" height="120" rx="8" fill="var(--card)" stroke="var(--warn)" stroke-width="2.5"/>
+        <text x="556" y="260" font-size="14.5" font-weight="800" fill="var(--warn)">⑦ 發射車模式（全手動射擊） [carType=1]</text>
+        <text x="556" y="282" font-size="11.5" fill="var(--ink-2)">• 搖桿全向平移 + RX/3 慢速旋轉；斷線強制停車 runxyr(0,0,0)</text>
+        <text x="556" y="300" font-size="11.5" fill="var(--ink-2)">• ↑/↓ 一鍵高低仰角(15/3)、△/✕ 單步仰角(±1)、R2 發射乒乓球</text>
+        <text x="556" y="318" font-size="11.5" fill="var(--ink-2)">• 主控板按鍵按下瞬間先停車，放開才結算</text>
+        <text x="556" y="338" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--warn)">OLED: B:GUN ANGLE / 0 (或目前步數)</text>
+
+        <!-- 節點 4：夾爪車・模式 1 -->
+        <rect x="40" y="455" width="380" height="115" rx="8" fill="var(--card)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="56" y="480" font-size="14" font-weight="800" fill="var(--ok)">④ 夾爪車・模式 1（全國賽自動化執行中） [mode=1]</text>
+        <text x="56" y="502" font-size="11.5" fill="var(--ink-2)">• 主控板 A/B 按鍵完全忽略（防碰撞誤觸）</text>
+        <text x="56" y="520" font-size="11.5" fill="var(--ink-2)">• 依序執行：預備姿態 → P1~P3 → 夾取 → P4~P7 → 放置 → 後退15cm</text>
+        <text x="56" y="538" font-size="11.5" fill="var(--ink-2)">• 每段動作之間檢查是否同時按住 PS3 SELECT + START</text>
+        <text x="56" y="556" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--ok)">OLED: A:CLAW AUTO / RUNNING...</text>
+
+        <!-- 節點 5：夾爪車・模式 2 -->
+        <rect x="40" y="630" width="380" height="105" rx="8" fill="var(--card)" stroke="var(--ink-2)" stroke-width="2"/>
+        <text x="56" y="655" font-size="14" font-weight="800" fill="var(--ink)">⑤ 夾爪車・模式 2（自動化完成鎖車） [mode=2]</text>
+        <text x="56" y="676" font-size="11.5" fill="var(--ink-2)">• 底盤強制鎖定 runxyr(0,0,0)；主控板 A/B 按鍵完全忽略</text>
+        <text x="56" y="694" font-size="11.5" fill="var(--ink-2)">• 等待裁判確認計分後，單按 SELECT 解鎖進入模式 3 手動</text>
+        <text x="56" y="716" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--ink)">OLED: AUTO DONE! / PRESS SELECT</text>
+
+        <!-- 節點 6：夾爪車・模式 3 -->
+        <rect x="540" y="525" width="380" height="125" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="556" y="550" font-size="14" font-weight="800" fill="var(--accent)">⑥ 夾爪車・模式 3（夾爪全手動模式） [mode=3]</text>
+        <text x="556" y="572" font-size="11.5" fill="var(--ink-2)">• 主控板 A/B 按鍵完全忽略；搖桿斷線強制停車 runxyr(0,0,0)</text>
+        <text x="556" y="590" font-size="11.5" fill="var(--ink-2)">• L1 單獨張開夾爪(80°)、R1 夾緊(150°)，不與回調參按鍵衝突</text>
+        <text x="556" y="608" font-size="11.5" fill="var(--ink-2)">• 手動期間不重複刷新 OLED，確保操控零延遲</text>
+        <text x="556" y="630" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="var(--accent)">OLED: A:CLAW MODE / MANUAL</text>
+
+        <!-- ================= 轉換箭頭與標籤 ================= -->
+
+        <!-- 1 -> 2: 開機 3 秒內按 A+B -->
+        <line x1="420" y1="62" x2="526" y2="62" stroke="var(--danger)" stroke-width="2" marker-end="url(#rg-arr-danger)"/>
+        <text x="473" y="53" font-size="10.5" font-weight="700" fill="var(--danger)" text-anchor="middle">3秒內按 A+B</text>
+
+        <!-- 2 -> 1: 完成 G6 ESP.restart() -->
+        <line x1="530" y1="95" x2="424" y2="95" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#rg-arr-ok)"/>
+        <text x="475" y="110" font-size="10" font-weight="700" fill="var(--ok)" text-anchor="middle">G6存檔 ESP.restart()</text>
+
+        <!-- 1 -> 3: 滿 3 秒且記憶 carType==0 -->
+        <line x1="180" y1="130" x2="180" y2="231" stroke="var(--ink-2)" stroke-width="2" marker-end="url(#rg-arr-ink)"/>
+        <text x="172" y="182" font-size="10.5" font-weight="700" fill="var(--ink-2)" text-anchor="end">滿3秒 (記憶 carType=0)</text>
+
+        <!-- 1 -> 7: 滿 3 秒且記憶 carType==1 -->
+        <path d="M 350 130 L 350 175 L 690 175 L 690 231" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#rg-arr-ink)"/>
+        <text x="515" y="168" font-size="10.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">滿3秒且記憶 carType=1 (啟動 Ps3.begin)</text>
+
+        <!-- 3 / 7 <-> 2: 長按 A+B >= 1.5s 進配對 / 30秒逾時返回 -->
+        <line x1="780" y1="235" x2="780" y2="154" stroke="var(--danger)" stroke-width="1.8" marker-end="url(#rg-arr-danger)"/>
+        <text x="845" y="198" font-size="10.5" font-weight="700" fill="var(--danger)" text-anchor="middle">模式0/發射車 長按A+B≥1.5s</text>
+
+        <!-- 3 -> 7: 模式 0 單按主控板 B -->
+        <line x1="440" y1="275" x2="536" y2="275" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#rg-arr-warn)"/>
+        <text x="488" y="266" font-size="10.5" font-weight="700" fill="var(--warn)" text-anchor="middle">單按 B (存檔切B車)</text>
+
+        <!-- 7 -> 3: 發射車長按主控板 A >= 1.0s -->
+        <line x1="540" y1="315" x2="444" y2="315" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#rg-arr-accent)"/>
+        <text x="492" y="332" font-size="10.5" font-weight="700" fill="var(--accent)" text-anchor="middle">長按 A ≥ 1.0s (先停車+存檔)</text>
+
+        <!-- 3 -> 4: 模式 0 按 PS3 START -->
+        <line x1="140" y1="355" x2="140" y2="451" stroke="var(--ok)" stroke-width="2.4" marker-end="url(#rg-arr-ok)"/>
+        <text x="132" y="406" font-size="11" font-weight="800" fill="var(--ok)" text-anchor="end">按 START (存 P1~P7)</text>
+
+        <!-- 4 -> 3: 模式 1 按 SELECT + START 緊急中止回模式 0 -->
+        <line x1="290" y1="455" x2="290" y2="359" stroke="var(--danger)" stroke-width="2.4" marker-end="url(#rg-arr-danger)"/>
+        <text x="300" y="400" font-size="10.5" font-weight="800" fill="var(--danger)">按 SELECT+START 中止</text>
+        <text x="300" y="416" font-size="10" font-weight="700" fill="var(--ink-2)">(顯示 AUTO ABORT 1s + 等放開 → 回模式0)</text>
+
+        <!-- 3 -> 6: 模式 0 按 SELECT + R1 直接進模式 3 -->
+        <path d="M 410 355 L 410 385 L 670 385 L 670 521" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#rg-arr-accent)"/>
+        <text x="550" y="378" font-size="10.5" font-weight="700" fill="var(--accent)" text-anchor="middle">按 SELECT + R1 (存 P1~P7，B機直接進手動)</text>
+
+        <!-- 4 -> 5: 正常跑完 8 段 -->
+        <line x1="210" y1="570" x2="210" y2="626" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#rg-arr-ok)"/>
+        <text x="222" y="602" font-size="10.5" font-weight="700" fill="var(--ok)">正常跑完 8 段動作</text>
+
+        <!-- 5 -> 6: 模式 2 單按 SELECT -->
+        <path d="M 420 675 L 650 675 L 650 654" fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#rg-arr-accent)"/>
+        <text x="535" y="667" font-size="11" font-weight="800" fill="var(--accent)" text-anchor="middle">單按 SELECT (裁判確認後解鎖手動)</text>
+
+        <!-- 5 -> 3: 模式 2 長按 START >= 1.0s 回模式 0 -->
+        <path d="M 40 680 L 14 680 L 14 295 L 36 295" fill="none" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#rg-arr-warn)"/>
+        <text x="20" y="615" font-size="10.5" font-weight="800" fill="var(--warn)">模式2 長按 START ≥ 1.0s</text>
+
+        <!-- 6 -> 3: 模式 3 長按 START >= 1.0s 回模式 0 -->
+        <path d="M 780 525 L 780 435 L 380 435 L 380 359" fill="none" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#rg-arr-warn)"/>
+        <text x="615" y="427" font-size="10.5" font-weight="800" fill="var(--warn)" text-anchor="middle">模式3 長按 START ≥ 1.0s (先停車+等放開 → 回模式0)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 第二區塊：狀態轉換觸發條件與動作總表 -->
+  <section class="rg-section" id="transition-table">
+    <h2>二、狀態轉換觸發條件與動作總表</h2>
+    <p>下表逐列詳列每個狀態轉換的起點狀態、目標狀態、觸發按鍵與按住時間門檻、硬體與記憶體執行動作，以及 OLED 兩行文字變化：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>起點狀態</th>
+            <th>目標狀態</th>
+            <th>觸發按鍵與按住時間</th>
+            <th>執行動作（底盤、EEPROM/NVS、硬體初始化）</th>
+            <th>OLED 畫面變化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 開機 3 秒配對視窗</strong></td>
+            <td><strong>② PS3 MAC 配對精靈</strong></td>
+            <td>開機 3 秒內同時按主控板 <code>A + B</code> 並放開（不限按住秒數）</td>
+            <td>備份原 MAC（<code>bak4t~bak6o</code>），將目前編輯緩衝區歸零為 <code>00:00:00</code>，進入第 4 組（G4）設定</td>
+            <td><code>MAC G4(A+1 B+10)</code><br><code>20:00:00:00:00:00</code></td>
+          </tr>
+          <tr>
+            <td><strong>① 開機 3 秒配對視窗</strong></td>
+            <td><strong>③ 夾爪車・模式 0</strong><br>或 <strong>⑦ 發射車模式</strong></td>
+            <td>開機滿 3 秒未按 <code>A + B</code></td>
+            <td>呼叫 <code>Ps3.begin(ps3Mac.c_str())</code> 啟動藍牙；依開機讀取之 <code>carType</code> 進入對應車種（開機已完成單一機構初始化）</td>
+            <td>夾爪車：<code>A:CLAW 1.FWD</code> / <code>63</code><br>發射車：<code>B:GUN ANGLE</code> / <code>0</code></td>
+          </tr>
+          <tr>
+            <td><strong>③ 夾爪車・模式 0</strong><br>或 <strong>⑦ 發射車模式</strong></td>
+            <td><strong>② PS3 MAC 配對精靈</strong></td>
+            <td>同時長按主控板 <code>A + B</code> 滿 <strong>1.5 秒</strong>（<code>>= 75 ticks</code> × 20ms）後放開</td>
+            <td>按下瞬間先執行 <code>runxyr(0, 0, 0)</code> 煞停底盤；放開結算後備份原 MAC 並將編輯值歸零，進入 G4 設定</td>
+            <td><code>MAC G4(A+1 B+10)</code><br><code>20:00:00:00:00:00</code></td>
+          </tr>
+          <tr>
+            <td><strong>② PS3 MAC 配對精靈</strong><br>（G4 / G5 / G6）</td>
+            <td><strong>③ 夾爪車・模式 0</strong><br>或 <strong>⑦ 發射車模式</strong>（原狀態）</td>
+            <td>任一組連續 <strong>30 秒</strong>（<code>600 × 50ms</code>）無任何按鍵</td>
+            <td>自動從備份還原進入前的舊 MAC，<strong>不寫入</strong> EEPROM / NVS，停留 1 秒後返回原車種畫面</td>
+            <td>先顯示 1 秒：<br><code>PAIR CANCEL</code> / <code>RESTORED</code><br>再回原畫面</td>
+          </tr>
+          <tr>
+            <td><strong>② PS3 MAC 配對精靈</strong><br>（完成 G6）</td>
+            <td><strong>① 重新開機套用</strong></td>
+            <td>在第 6 組（G6）同時按主控板 <code>A + B</code> 並放開</td>
+            <td>將新 MAC（<code>mac4t~mac6o</code> 與校驗 <code>0xA5</code>）寫入 EEPROM / NVS，停留 1 秒後呼叫 <code>ESP.restart()</code> 重新開機</td>
+            <td>顯示 1 秒：<br><code>PS3 MAC SAVED!</code><br><code>20:00:00:XX:YY:ZZ</code></td>
+          </tr>
+          <tr>
+            <td><strong>③ 夾爪車・模式 0</strong></td>
+            <td><strong>⑦ 發射車模式</strong><br>（<code>carType = 1</code>）</td>
+            <td>單按主控板 <code>B</code> 鍵並放開</td>
+            <td>先停車 <code>runxyr(0, 0, 0)</code>；設 <code>carType = 1, mode = 0, gunAngle = 0</code>；將車種與 <code>P1~P7</code> 寫入 EEPROM / NVS；呼叫 <code>PPGUN_INIT(S0, S1, S2)</code> 初始化發射機構</td>
+            <td><code>B:GUN ANGLE</code><br><code>0</code></td>
+          </tr>
+          <tr>
+            <td><strong>⑦ 發射車模式</strong><br>（<code>carType = 1</code>）</td>
+            <td><strong>③ 夾爪車・模式 0</strong><br>（<code>carType = 0, mode = 0</code>）</td>
+            <td>長按主控板 <code>A</code> 鍵滿 <strong>1.0 秒</strong>（<code>>= 50 ticks</code> × 20ms）後放開（短按忽略）</td>
+            <td><strong>按下瞬間先執行 <code>runxyr(0, 0, 0)</code> 煞停底盤</strong>；放開後設 <code>carType = 0, mode = 0</code>，寫入 EEPROM / NVS，呼叫 <code>ATARM_INIT(S0, S7, S6)</code> 初始化夾爪機構</td>
+            <td><code>A:CLAW 1.FWD</code><br><code>&lt;p1值&gt;</code>（或目前段落）</td>
+          </tr>
+          <tr>
+            <td><strong>③ 夾爪車・模式 0</strong></td>
+            <td><strong>④ 夾爪車・模式 1</strong><br>（全國賽自動化）</td>
+            <td>單按 PS3 搖桿 <code>START</code> 鍵</td>
+            <td>將目前 <code>P1 ~ P7</code> 寫入 EEPROM / NVS；設 <code>mode = 1, abortAuto = 0</code>；依序執行手臂預備姿態與 8 段自動化移動</td>
+            <td><code>A:CLAW AUTO</code><br><code>RUNNING...</code></td>
+          </tr>
+          <tr>
+            <td><strong>③ 夾爪車・模式 0</strong></td>
+            <td><strong>⑥ 夾爪車・模式 3</strong><br>（夾爪全手動）</td>
+            <td>同時按 PS3 搖桿 <code>SELECT + R1</code> 雙鍵</td>
+            <td>將目前 <code>P1 ~ P7</code> 寫入 EEPROM / NVS；設 <code>mode = 3</code>，<code>delay(400)</code> 後進入全手動操控（供機器人 B 使用）</td>
+            <td><code>A:CLAW MODE</code><br><code>MANUAL</code></td>
+          </tr>
+          <tr>
+            <td><strong>④ 夾爪車・模式 1</strong><br>（自動化執行中）</td>
+            <td><strong>③ 夾爪車・模式 0</strong><br>（待命與調參）</td>
+            <td>各段動作之間同時按住 PS3 <code>SELECT + START</code></td>
+            <td>立即執行 <code>runxyr(0, 0, 0)</code> 停車，設 <code>abortAuto = 1</code>、<strong>直接設 <code>mode = 0</code></strong>（不進模式 2），顯示提示 1 秒並以迴圈等待 <code>SELECT</code> 與 <code>START</code> 完全放開</td>
+            <td>先顯示 1 秒：<br><code>AUTO ABORT</code> / <code>READY AGAIN</code><br>再回模式 0 參數畫面</td>
+          </tr>
+          <tr>
+            <td><strong>④ 夾爪車・模式 1</strong><br>（自動化執行中）</td>
+            <td><strong>⑤ 夾爪車・模式 2</strong><br>（完成鎖車）</td>
+            <td>未中止且正常跑完 7 段路徑＋夾放物資＋第 8 段後退 15 cm</td>
+            <td>執行 <code>runxyr(0, 0, 0)</code> 鎖定底盤，設 <code>mode = 2</code>，等待選手或裁判確認</td>
+            <td><code>AUTO DONE!</code><br><code>PRESS SELECT</code></td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 夾爪車・模式 2</strong><br>（完成鎖車）</td>
+            <td><strong>⑥ 夾爪車・模式 3</strong><br>（夾爪全手動）</td>
+            <td>單按 PS3 搖桿 <code>SELECT</code> 鍵</td>
+            <td>解除底盤鎖定，設 <code>mode = 3</code>，<code>delay(400)</code> 後交由搖桿手動操控</td>
+            <td><code>A:CLAW MODE</code><br><code>MANUAL</code></td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 夾爪車・模式 2</strong><br>或 <strong>⑥ 夾爪車・模式 3</strong></td>
+            <td><strong>③ 夾爪車・模式 0</strong><br>（待命與調參）</td>
+            <td>長按 PS3 搖桿 <code>START</code> 鍵滿 <strong>1.0 秒</strong>（<code>> 50</code> 次 × 20ms；短按無作用）</td>
+            <td>按下 <code>START</code> 期間先執行 <code>runxyr(0, 0, 0)</code> 強制停車；累積滿 1 秒後設 <code>mode = 0</code>，刷新 OLED 並等待 <code>START</code> 完全放開（避免重進自動化，且不影響 <code>L1</code> 張爪）</td>
+            <td><code>A:CLAW 1.FWD</code><br><code>&lt;p1值&gt;</code>（或目前段落）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

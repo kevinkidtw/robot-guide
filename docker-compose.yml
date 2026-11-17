@@ -1,0 +1,19 @@
+# 智創機器人程式說明站 (robot-guide) — 本機獨立測試用 Compose
+# 正式部署是將 robot 服務併入 ccmtc-official 的 docker-compose.yml，
+# 透過 Docker 內網與 ccmtc-portal 串接（僅 expose 80，不對外開埠）。
+
+services:
+  robot:
+    image: nginx:alpine
+    container_name: robot-guide
+    restart: unless-stopped
+    ports:
+      - "3080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>A6 隨身口袋卡（列印頁）｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+  <style>
+    /* 口袋卡專屬緊湊微調（所有選擇器皆以 .rg- 開頭） */
+    .rg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.45rem;
+    }
+    .rg-card-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      margin: 0;
+      color: var(--ink);
+    }
+    .rg-card-ver {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .rg-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.45rem;
+      padding: 0.3rem 0.45rem;
+      background: var(--sunk);
+      border-radius: 4px;
+    }
+    .rg-mac-box {
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--accent-strong);
+      padding: 0.2rem 0.4rem;
+      border: 1px dashed var(--rule);
+      border-radius: 4px;
+      background: var(--card);
+      margin-bottom: 0.45rem;
+    }
+    .rg-card-alert {
+      border: 1.5px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger-strong);
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+    }
+    .rg-card-table {
+      font-size: 0.74rem;
+      width: 100%;
+      margin: 0.25rem 0 0.45rem;
+    }
+    .rg-card-table th, .rg-card-table td {
+      padding: 0.2rem 0.35rem;
+      line-height: 1.3;
+    }
+    .rg-key-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      margin-top: 0.35rem;
+    }
+    .rg-key-col {
+      background: var(--sunk);
+      padding: 0.35rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--hair);
+    }
+    .rg-key-col strong {
+      display: block;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.15rem;
+      margin-bottom: 0.2rem;
+      font-size: 0.76rem;
+    }
+    @media print {
+      .rg-card-table {
+        font-size: 7.2pt !important;
+      }
+      .rg-key-grid {
+        font-size: 7.2pt !important;
+      }
+      .rg-card-alert {
+        font-size: 7.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">上場 / A6 口袋卡列印</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <!-- 網頁專用說明與列印控制按鈕（列印時自動隱藏） -->
+  <div class="rg-no-print" style="margin-bottom:1.5rem;">
+    <header class="rg-mast">
+      <p class="rg-kicker">選手 · 賽場隨身口袋卡</p>
+      <h1>A6 賽場隨身口袋卡（一頁兩張列印頁）</h1>
+      <p class="rg-dek">設計為標準 A4 一頁自動排版兩張 A6 口袋卡，包含隊伍與 MAC 填寫欄、防扣分嚴格警語、P1～P7 實測微調欄與全模式核心按鍵速查。選手可直接列印、裁切後隨身攜帶進場。</p>
+    </header>
+
+    <div class="rg-callout rg-callout-ok">
+      <strong>🖨️ 列印小技巧：</strong>
+      <ol style="margin:0.35rem 0 0;padding-left:1.25rem;">
+        <li>按下方按鈕或鍵盤 <code>Ctrl + P</code>（Mac 為 <code>⌘ + P</code>）開啟列印預覽。</li>
+        <li>列印方向選擇「<strong>橫向</strong>」或「<strong>縱向</strong>」（預設樣式已最佳化為一頁雙欄 A6 排版）。</li>
+        <li>請確認在列印選項中勾選「<strong>背景圖形</strong>」，以完整呈現警語框與填寫表格背景。</li>
+      </ol>
+      <div style="margin-top:0.75rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button type="button" class="rg-btn" onclick="window.print()">🖨️ 列印 A6 口袋卡（一頁兩張）</button>
+        <a class="rg-btn rg-btn-secondary" href="checklist.html">← 查看賽前檢查清單</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 口袋卡列印本體：雙欄網格（一頁兩張 A6） -->
+  <div class="rg-pocket-grid">
+
+    <!-- 卡片 1：機器人 A 主卡（自動化 ＆ 手動夾爪） -->
+    <article class="rg-pocket-card">
+      <div class="rg-card-header">
+        <h2 class="rg-card-title">🤖 機器人 A 隨身口袋卡（自動化＋夾爪）</h2>
+        <span class="rg-card-ver">v2.2 · 全國賽</span>
+      </div>
+
+      <!-- 資訊填寫欄 -->
+      <div class="rg-meta-row">
+        <span>隊伍：<span class="rg-blank-box" style="min-width:4.5rem;">&nbsp;</span></span>
+        <span>車號：<b>機器人 A</b></span>
+        <span>手把：<span class="rg-blank-box" style="min-width:3.2rem;">&nbsp;</span></span>
+      </div>
+
+      <div class="rg-mac-box">
+        搖桿 MAC：20 : 00 : 00 : [<span class="rg-blank-box">G4</span>] : [<span class="rg-blank-box">G5</span>] : [<span class="rg-blank-box">G6</span>]<br>
+        <span style="font-size:0.7rem;font-weight:normal;color:var(--ink-2);">配對：<code>B</code>=十位+1、<code>A</code>=個位+1、<code>A+B</code>=確認（限數字 0~9；30s 逾時取消）</span>
+      </div>
+
+      <!-- 機器人 A 嚴格警語框 -->
+      <div class="rg-card-alert">
+        ⚠️ <b>機器人 A 防扣分鐵則：</b><br>
+        1. 自動化完成並經裁判確認前，<b>嚴禁按 SELECT 或 SELECT+R1</b>（違規切手動每次扣 2 分）！<br>
+        2. 卡牆緊急中止：按住 <b><code>SELECT + START</code></b>（退回模式 0），舉手獲裁判同意後搬回出發區，按 <b><code>START</code></b> 重跑！
+      </div>
+
+      <!-- P1～P7 調參表格 -->
+      <div class="rg-table-wrap">
+        <table class="rg-table rg-card-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">代號</th>
+              <th style="width:36%;">OLED 名稱</th>
+              <th style="width:18%;">預設</th>
+              <th style="width:30%;">現場實測 (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>P1</b></td>
+              <td>1.FWD 前進</td>
+              <td>68</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P2</b></td>
+              <td>2.LEFT 左移</td>
+              <td>19</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P3</b></td>
+              <td>3.FWD-GEAR 到齒輪前</td>
+              <td>28</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P4</b></td>
+              <td>4.RIGHT 右移</td>
+              <td>24</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P5</b></td>
+              <td>5.FWD 前進</td>
+              <td>9</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P6</b></td>
+              <td>6.RIGHT 右移</td>
+              <td>43</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P7</b></td>
+              <td>7.FWD-PLAT 到佔領台前</td>
+              <td>59</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:0.7rem;color:var(--warn-strong);margin-top:-0.2rem;margin-bottom:0.35rem;">
+        ※擺車：車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線）。改 P2 時 P6 同步加減；改 P1 時 P3 反向補。
+      </div>
+
+      <!-- 按鍵速查 -->
+      <div class="rg-key-grid">
+        <div class="rg-key-col">
+          <strong>模式 0 調參 ＆ 模式 1 自動化</strong>
+          <div><code>←/→</code> 切換 P1~P7 段落</div>
+          <div><code>↑/↓</code> 距離 ±1cm、<code>△/✕</code> ±2cm</div>
+          <div><code>L2+R2</code> 還原預設（勿按）</div>
+          <div><code>START</code> 存檔並啟動自動化</div>
+          <div><code>SELECT+START</code> 自動化中止回模式 0</div>
+        </div>
+        <div class="rg-key-col">
+          <strong>模式 2 完成 ＆ 模式 3 手動夾爪</strong>
+          <div>模式 2：裁判確認後單按 <code>SELECT</code> 解鎖</div>
+          <div>底盤：左搖桿平移、右搖桿全速旋轉</div>
+          <div>夾爪：<code>L1</code> 張爪(80°)、<code>R1</code> 夾緊(150°)</div>
+          <div>手臂：<code>↑/↓</code> 升降(65°/10°)、<code>←/→</code> 轉向</div>
+          <div>長按 <code>START</code> 1 秒：停車退回模式 0</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 卡片 2：機器人 B / 通用速查卡（手動夾爪 ＆ 發射車 ＆ 應急排解） -->
+    <article class="rg-pocket-card">
+      <div class="rg-card-header">
+        <h2 class="rg-card-title">🎯 機器人 B 隨身口袋卡（手動＋發射）</h2>
+        <span class="rg-card-ver">v2.2 · 全國賽</span>
+      </div>
+
+      <!-- 資訊填寫欄 -->
+      <div class="rg-meta-row">
+        <span>隊伍：<span class="rg-blank-box" style="min-width:4.5rem;">&nbsp;</span></span>
+        <span>車號：<b>機器人 B</b></span>
+        <span>手把：<span class="rg-blank-box" style="min-width:3.2rem;">&nbsp;</span></span>
+      </div>
+
+      <div class="rg-mac-box">
+        搖桿 MAC：20 : 00 : 00 : [<span class="rg-blank-box">G4</span>] : [<span class="rg-blank-box">G5</span>] : [<span class="rg-blank-box">G6</span>]<br>
+        <span style="font-size:0.7rem;font-weight:normal;color:var(--ink-2);">配對：<code>B</code>=十位+1、<code>A</code>=個位+1、<code>A+B</code>=確認（限數字 0~9；30s 逾時取消）</span>
+      </div>
+
+      <!-- 機器人 B 操作重要提示 -->
+      <div class="rg-card-alert" style="border-color:var(--accent);background:var(--accent-soft);color:var(--ink);">
+        💡 <b>機器人 B 上場快速開局：</b><br>
+        1. <b>夾爪車進手動</b>：模式 0 開機，開賽按 <b><code>SELECT + R1</code></b> 雙鍵直接進模式 3。<br>
+        2. <b>發射車切換</b>：模式 0 單按主控板 <b><code>B</code></b> 鍵（顯示 <code>B:GUN ANGLE / 0</code>），開賽直接射擊。
+      </div>
+
+      <!-- P1～P7 調參備用記錄欄 -->
+      <div class="rg-table-wrap">
+        <table class="rg-table rg-card-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">代號</th>
+              <th style="width:36%;">OLED 名稱</th>
+              <th style="width:18%;">預設</th>
+              <th style="width:30%;">現場實測 (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>P1</b></td>
+              <td>1.FWD 前進</td>
+              <td>68</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P2</b></td>
+              <td>2.LEFT 左移</td>
+              <td>19</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P3</b></td>
+              <td>3.FWD-GEAR 到齒輪前</td>
+              <td>28</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P4</b></td>
+              <td>4.RIGHT 右移</td>
+              <td>24</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P5</b></td>
+              <td>5.FWD 前進</td>
+              <td>9</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P6</b></td>
+              <td>6.RIGHT 右移</td>
+              <td>43</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+            <tr>
+              <td><b>P7</b></td>
+              <td>7.FWD-PLAT 到佔領台前</td>
+              <td>59</td>
+              <td><span class="rg-blank-box">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 按鍵速查（手動夾爪 ＆ 發射車） -->
+      <div class="rg-key-grid">
+        <div class="rg-key-col">
+          <strong>手動夾爪車（模式 3）</strong>
+          <div><code>LX/LY</code> 全向平移、<code>RX</code> 全速旋轉</div>
+          <div><code>L1</code> 張爪(80°)、<code>R1</code> 夾緊(150°)</div>
+          <div><code>↑/↓</code> 升降(65°/10°)、<code>△/✕</code> 升降±0.1°</div>
+          <div><code>←/→</code> 轉向(125°/55°)、<code>R2</code> 置中(90°)</div>
+          <div>長按 <code>START</code> 1 秒：停車退回模式 0</div>
+        </div>
+        <div class="rg-key-col">
+          <strong>發射車（<code>carType = 1</code>）</strong>
+          <div><code>RX/3</code> 慢速精準旋轉瞄準</div>
+          <div><code>L1</code> 定速左移、<code>R1</code> 定速右移；<code>L2</code> 快速後退</div>
+          <div><code>↑/↓</code> 仰角高(45°/15) / 低(9°/3)</div>
+          <div><code>△/✕</code> 仰角±3°、<code>←/→</code> 發射台轉向</div>
+          <div><b><code>R2</code> 發射乒乓球</b>；長按 A 1 秒切夾爪</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

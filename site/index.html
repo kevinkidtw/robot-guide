@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>首頁｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">首頁</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="index.html" href="index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽</p>
+    <h1>發射與夾爪含全國賽自動化<br>機器人程式說明站（v2.2）</h1>
+    <p class="rg-dek">整合<b>一機雙用快拆（夾爪車／發射車）</b>、<b>全國賽 7 段自動化路徑</b>、<b>PS3 搖桿免電腦現場調參（P1～P7）</b>與<b>主控板 A+B 搖桿 MAC 配對精靈</b>，雙版本（<code>.tb</code> 積木版與 <code>.ino</code> 程式碼版）皆具備斷電永久記憶功能。</p>
+  </header>
+
+  <div class="rg-doors">
+    <section class="rg-door">
+      <div class="rg-door-who">選手 · 賽場手機速查</div>
+      <h2>我要上場</h2>
+      <p class="rg-door-sub">上場前 3 分鐘逐項確認、列印賽場隨身口袋卡，以及比賽中狀況排除。</p>
+      <ul class="rg-door-list">
+        <li>
+          <a href="match/checklist.html">賽前檢查清單 ＆ 比賽當下流程</a>
+          <span>可勾選清單（自動記在手機瀏覽器），分機器人 A（自動化）與機器人 B（純手動）雙欄對照</span>
+        </li>
+        <li>
+          <a href="match/card.html">A6 隨身口袋卡（列印頁）</a>
+          <span>一頁 A4 印兩張：按鍵速查、P1～P7 填寫欄、搖桿 MAC 後三組欄位、防扣分警語</span>
+        </li>
+        <li>
+          <a href="faq.html">常見問題與緊急排解（FAQ）</a>
+          <span>搖桿連不上、畫面顯示 PAIR CANCEL、自動化卡牆中止、參數被還原等現場處置</span>
+        </li>
+      </ul>
+      <a class="rg-btn" href="match/checklist.html">進入賽前檢查清單 →</a>
+    </section>
+
+    <section class="rg-door rg-door-warn">
+      <div class="rg-door-who">選手 ＆ 指導老師 · 現場調校</div>
+      <h2>我要調車</h2>
+      <p class="rg-door-sub">免帶電腦進檢錄區！直接用主控板配對新搖桿、用 PS3 方向鍵微調 7 段路徑距離。</p>
+      <ul class="rg-door-list">
+        <li>
+          <a href="controls/index.html">PS3 與主控板按鍵總表 ＋ OLED 模擬器</a>
+          <span>依車種 × 模式完整對照，內建互動式 OLED 螢幕模擬器，手機上直接試按練習</span>
+        </li>
+        <li>
+          <a href="controls/pairing.html">搖桿 MAC 配對（A+B）逐步教學</a>
+          <span>開機 3 秒視窗、待命長按 1.5 秒、B=+10／A=+1 輸入法、30 秒逾時取消與重開機套用</span>
+        </li>
+        <li>
+          <a href="tuning/index.html">P1～P7 路徑調參與目視修正表</a>
+          <span>全國賽迷宮場地與路徑 SVG 圖解、各段偏差口訣、P2／P6 車身半寬座標提醒</span>
+        </li>
+      </ul>
+      <a class="rg-btn rg-btn-warn" href="tuning/index.html">查看 P1～P7 調參指南 →</a>
+    </section>
+
+    <section class="rg-door rg-door-ok">
+      <div class="rg-door-who">指導老師 ＆ 技術人員 · 燒錄與架構</div>
+      <h2>我要看程式</h2>
+      <p class="rg-door-sub">深入了解狀態機轉換條件、EEPROM／NVS 儲存結構與燒錄步驟。</p>
+      <ul class="rg-door-list">
+        <li>
+          <a href="tech/state-machine.html">完整狀態機圖（SVG）與轉換條件表</a>
+          <span>開機配對視窗、車種切換、模式 0～3、SELECT+START 中止回模式 0、長按 START 1 秒回調參</span>
+        </li>
+        <li>
+          <a href="tech/build.html">.tb 與 .ino 差異、EEPROM／NVS 表與燒錄步驟</a>
+          <span>位址 0～15 與 NVS 鍵名對照、校驗防呆機制、TuBit V2 程式庫需求與編譯說明</span>
+        </li>
+        <li>
+          <a href="tech/code.html">.ino 程式碼導讀：逐段看懂程式語法</a>
+          <span>編輯器樣式逐段對照註解、每個函式的用途、基礎語法與需要載入函式庫的指令分色標示</span>
+        </li>
+        <li>
+          <a href="tech/v7rc.html">V7RC 手機版（老師參考）</a>
+          <span>用手機 V7RC App（Game ADV）遙控的 .ino 版本：按鍵佈局、模式切換、可調常數與下載</span>
+        </li>
+      </ul>
+      <a class="rg-btn rg-btn-ok" href="tech/state-machine.html">查看程式狀態機架構 →</a>
+    </section>
+  </div>
+
+  <section class="rg-section">
+    <h2>目前版本重點與檔案下載</h2>
+    <div class="rg-callout rg-callout-ok">
+      <b>上場前先記住這幾件事：</b>
+      <ol style="margin:0.4rem 0 0;padding-left:1.25rem">
+        <li><b>左右以車頭為準：</b>MTC 的 <code>+X</code> 是車子的右手邊。P1～P7 都填正數：P1／P3／P5／P7 前進、P2 左移、P4／P6 右移，OLED 段落名稱為 <code>1.FWD</code>～<code>7.FWD-PLAT</code>。</li>
+        <li><b>擺車：</b>車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線），預設值 <code>68, 19, 28, 24, 9, 43, 59</code>，走中央通道。</li>
+        <li><b>夾取：</b>P3 停在齒輪前 6 cm，手臂降到 10° 後慢速前進 6 cm 再夾緊，夾緊後停 1 秒確定夾穩才抬升；橫移與搬運段會自動放慢。</li>
+        <li><b>發射車：</b>L1 定速左移、R1 定速右移、L2 快速後退、R2 發射。</li>
+        <li><b>緊急中止：</b>自動化中按 <code>SELECT + START</code> 回到模式 0；模式 2、3 長按 <code>START</code> 1 秒回模式 0。</li>
+      </ol>
+    </div>
+
+    <div class="rg-dl-list">
+      <div class="rg-dl-row">
+        <div class="rg-dl-info">
+          <div class="rg-dl-title">1. 兔比積木程式（.tb）</div>
+          <div class="rg-dl-desc"><code>發射與夾爪含全國賽自動化整合版_v2.2.tb</code> · 內建 EEPROM（位址 0～15）斷電記憶與 <code>ESP.restart()</code> 自動重啟套用 MAC。用<a href="https://tubitblock.trgreat.com/" target="_blank" rel="noopener">兔比積木線上平台</a>開啟，按「上傳」燒錄。</div>
+        </div>
+        <a class="rg-btn" href="downloads/發射與夾爪含全國賽自動化整合版_v2.2.tb" download>下載 .tb 積木檔</a>
+      </div>
+
+      <div class="rg-dl-row">
+        <div class="rg-dl-info">
+          <div class="rg-dl-title">2. C++ 原始碼（.ino，NVS 斷電記憶版）</div>
+          <div class="rg-dl-desc"><code>發射與夾爪含全國賽自動化_斷電記憶版_v2.2.ino</code> · 使用 ESP32 <code>&lt;Preferences.h&gt;</code>（namespace <code>tubit_v2</code>）斷電記憶，邏輯與 <code>.tb</code> 版一致。用<a href="https://tubitblock.trgreat.com/arduino-ide.html" target="_blank" rel="noopener">鴻兔線上 Arduino IDE</a>開啟，按「編譯並燒錄」。</div>
+        </div>
+        <a class="rg-btn rg-btn-secondary" href="downloads/發射與夾爪含全國賽自動化_斷電記憶版_v2.2.ino" download>下載 .ino 原始碼</a>
+      </div>
+
+      <div class="rg-dl-row">
+        <div class="rg-dl-info">
+          <div class="rg-dl-title">3. 操作與調參完整指南（Markdown 版）</div>
+          <div class="rg-dl-desc"><code>發射與夾爪含全國賽自動化整合版_v2.2_操作與調參指南.md</code> · 單一檔案完整說明文件，適合備份或離線閱讀。</div>
+        </div>
+        <a class="rg-btn rg-btn-secondary" href="downloads/發射與夾爪含全國賽自動化整合版_v2.2_操作與調參指南.md" download>下載 .md 指南</a>
+      </div>
+
+      <div class="rg-dl-row">
+        <div class="rg-dl-info">
+          <div class="rg-dl-title">4. 整站離線網頁包（賽場無網路備用）</div>
+          <div class="rg-dl-desc"><code>robot-guide-offline.zip</code> · 解壓縮後直接雙擊 <code>index.html</code> 即可在筆電或平板離線瀏覽全站與互動模擬器。</div>
+        </div>
+        <a class="rg-btn rg-btn-ok" href="downloads/robot-guide-offline.zip" download>下載離線網站 .zip</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="assets/rg.js?v=0f645629"></script>
+</body>
+</html>

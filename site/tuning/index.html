@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>P1~P7 路徑調參｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">調車 / P1~P7 路徑調參</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">PATH TUNING · P1 ~ P7 S-CURVE PARAMETERS</p>
+    <h1>P1～P7 全國賽自動化路徑調參指南</h1>
+    <p class="rg-dek">免接電腦！在夾爪車模式 0 直接使用 PS3 搖桿方向鍵微調 7 段 S-Curve 路徑距離，離開模式 0 時自動寫入 EEPROM / NVS 斷電記憶。</p>
+  </header>
+
+  <!-- 第一區塊：搖桿免電腦調參操作步驟（夾爪車模式 0） -->
+  <section class="rg-section" id="joystick-tuning">
+    <h2>一、搖桿免電腦調參操作步驟（夾爪車・模式 0）</h2>
+    <p>當控制板處於<strong>夾爪車・模式 0（待命與搖桿調參）</strong>時，底盤會自動鎖定為停止狀態（<code>runxyr(0, 0, 0)</code>），避免選手在場邊調參時誤推搖桿造成車體移動違規。此時可透過 PS3 搖桿直接檢視並修改 <code>P1 ~ P7</code> 各段移動距離（合法範圍：<code>-120 ~ 120 cm</code>）：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>PS3 搖桿按鍵</th>
+            <th>模式 0 調參功能</th>
+            <th>OLED 畫面變化與防呆機制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>方向鍵 <code>←</code> / <code>→</code></strong></td>
+            <td>循環切換調參段落（<code>P1</code> ↔ <code>P7</code>）</td>
+            <td>第一行顯示 <code>A:CLAW 1.FWD</code> ～ <code>A:CLAW 7.FWD-PLAT</code>，第二行顯示該段目前距離（cm）；每次按鍵含 <code>0.25s</code> 防連跳延遲</td>
+          </tr>
+          <tr>
+            <td><strong>方向鍵 <code>↑</code> / <code>↓</code></strong></td>
+            <td>當前段落距離微調 <code>+1 cm</code> / <code>-1 cm</code></td>
+            <td>第二行數值即時 <code>±1</code>（限制在 <code>[-120, 120]</code> 範圍內），僅修改記憶體變數</td>
+          </tr>
+          <tr>
+            <td><strong><code>△</code> / <code>✕</code></strong></td>
+            <td>當前段落距離快調 <code>+2 cm</code> / <code>-2 cm</code></td>
+            <td>第二行數值即時 <code>±2</code>（限制在 <code>[-120, 120]</code> 範圍內），適合現場快速修正較大偏差</td>
+          </tr>
+          <tr>
+            <td><strong><code>L2 + R2</code>（雙鍵同按）</strong></td>
+            <td>一鍵還原 <code>P1 ~ P7</code> 出廠預設值</td>
+            <td>OLED 顯示 <code>PARAM RESET</code> / <code>RESET!</code> 持續 <code>0.5 秒</code>，將記憶體中 7 段參數全部重設為 <code>68, 19, 28, 24, 9, 43, 59</code> 後返回當前段落畫面</td>
+          </tr>
+          <tr>
+            <td><strong><code>START</code></strong></td>
+            <td><strong>儲存參數並啟動全國賽自動化（進入模式 1）</strong></td>
+            <td>將目前 <code>P1 ~ P7</code> 寫入 EEPROM / NVS，OLED 切換為 <code>A:CLAW AUTO</code> / <code>RUNNING...</code> 並開始執行自動化序列</td>
+          </tr>
+          <tr>
+            <td><strong><code>SELECT + R1</code>（雙鍵同按）</strong></td>
+            <td><strong>儲存參數並直接進入夾爪全手動（進入模式 3）</strong></td>
+            <td>將目前 <code>P1 ~ P7</code> 寫入 EEPROM / NVS，OLED 切換為 <code>A:CLAW MODE</code> / <code>MANUAL</code>（供純手動操控的機器人 B 使用）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rg-callout rg-callout-ok">
+      <strong>💡 智慧寫入時機（保護 Flash 記憶體壽命）：</strong><br>
+      在模式 0 按方向鍵 <code>↑ / ↓</code>、<code>△ / ✕</code> 微調數值，或按 <code>L2 + R2</code> 還原預設值時，程式<strong>只會更新 RAM 記憶體中的變數</strong>，不會每按一下就寫入 Flash。只有在<strong>離開模式 0 時</strong>（按 <code>START</code> 啟動自動化、按 <code>SELECT + R1</code> 進手動）以及<strong>按主控板實體 <code>A / B</code> 鍵切換車種時</strong>，才會將 <code>P1 ~ P7</code> 一併寫入 EEPROM（<code>.tb</code> 版）或 NVS（<code>.ino</code> 版）。因此調參完畢後，請務必按一次 <code>START</code>、<code>SELECT + R1</code> 或主控板 <code>A</code> 鍵再關機，確保新參數已存入斷電記憶。
+    </div>
+  </section>
+
+  <!-- 第二區塊：全國賽迷宮場地與 7 段自動化路徑 SVG 圖解 -->
+  <section class="rg-section" id="field-svg">
+    <h2>二、擺車方式與 7 段自動化路徑圖解</h2>
+    <p>下圖是紅方視角（藍方以自己的出發區為準，左右相同）。車頭朝圖的下方（場內），所以<strong>車子的右手邊是圖的左邊（側牆）</strong>。藍線是車心路徑，虛線方框是起點、夾取、放置時的 20×20 cm 車身。擺車方式：<strong>車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線）</strong>（車心距側牆約 59 cm）。</p>
+
+    <div class="rg-svg-wrap">
+      <svg viewBox="-18 -18 225 245" width="100%" style="max-width: 580px;" role="img" aria-label="v2.2 全國賽自動化迷宮場地與 P1 至 P7 路徑圖">
+        <!-- 場地外框 -->
+        <rect x="0" y="0" width="190" height="215" fill="var(--svg-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+
+        <!-- 20cm 座標網格線 -->
+        <g stroke="var(--svg-grid)" stroke-width="0.6">
+          <line x1="20" y1="0" x2="20" y2="215"/><line x1="40" y1="0" x2="40" y2="215"/>
+          <line x1="60" y1="0" x2="60" y2="215"/><line x1="80" y1="0" x2="80" y2="215"/>
+          <line x1="100" y1="0" x2="100" y2="215"/><line x1="120" y1="0" x2="120" y2="215"/>
+          <line x1="140" y1="0" x2="140" y2="215"/><line x1="160" y1="0" x2="160" y2="215"/>
+          <line x1="180" y1="0" x2="180" y2="215"/>
+          <line x1="0" y1="20" x2="190" y2="20"/><line x1="0" y1="40" x2="190" y2="40"/>
+          <line x1="0" y1="60" x2="190" y2="60"/><line x1="0" y1="80" x2="190" y2="80"/>
+          <line x1="0" y1="100" x2="190" y2="100"/><line x1="0" y1="120" x2="190" y2="120"/>
+          <line x1="0" y1="140" x2="190" y2="140"/><line x1="0" y1="160" x2="190" y2="160"/>
+          <line x1="0" y1="180" x2="190" y2="180"/><line x1="0" y1="200" x2="190" y2="200"/>
+        </g>
+
+        <!-- 座標軸刻度標示 -->
+        <g font-size="4.8" fill="var(--ink-2)" font-weight="600">
+          <text x="0" y="-4">X=0</text>
+          <text x="35" y="-4">40</text>
+          <text x="75" y="-4">80</text>
+          <text x="114" y="-4">120</text>
+          <text x="174" y="-4">190</text>
+          <text x="-15" y="4">Y=0</text>
+          <text x="-13" y="62">60</text>
+          <text x="-15" y="102">100</text>
+          <text x="-15" y="142">140</text>
+          <text x="-15" y="202">200</text>
+        </g>
+
+        <!-- 出發區與牆面標示 -->
+        <rect x="0" y="0" width="70" height="35" fill="var(--svg-start-bg)" stroke="var(--svg-start-stroke)" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="3" y="31" font-size="5" fill="var(--svg-path)" font-weight="700">出發區</text>
+        <text x="120" y="-9" font-size="4.6" fill="var(--ink-2)" font-weight="600">↑ 後牆</text>
+        <text transform="rotate(-90)" x="-191" y="-9" font-size="4.6" fill="var(--ink-2)" font-weight="600">側牆（車子右手邊）</text>
+
+        <!-- 隔板（官方規格圖標註值） -->
+        <g fill="var(--svg-wall)">
+          <rect x="35" y="35" width="5" height="30"/>
+          <rect x="80" y="60" width="30" height="5"/>
+          <rect x="105" y="60" width="5" height="35"/>
+          <rect x="0" y="100" width="30" height="5"/>
+          <rect x="75.5" y="135" width="5" height="30"/>
+          <rect x="45" y="147.5" width="30.5" height="5"/>
+        </g>
+        <g font-size="5.3" fill="var(--svg-wall)" font-weight="700">
+          <text x="42" y="51">隔板1</text>
+          <text x="112" y="80">L 形隔板</text>
+          <text x="2" y="98">短隔板</text>
+          <text x="83" y="160">T 形隔板</text>
+        </g>
+
+        <!-- 佔領台與倉儲閘門 -->
+        <rect x="0" y="191" width="14" height="14" fill="var(--sunk)" stroke="var(--ink)" stroke-width="1.2"/>
+        <text x="17" y="199" font-size="5.3" fill="var(--ink)" font-weight="700">佔領台 (高8cm, X:0~14, Y:191~205)</text>
+        <line x1="0" y1="205" x2="60" y2="205" stroke="var(--svg-wall)" stroke-width="3"/>
+        <line x1="60" y1="205" x2="95" y2="205" stroke="var(--svg-gate)" stroke-width="3" stroke-dasharray="3 2"/>
+        <text x="62" y="213" font-size="5.3" fill="var(--svg-gate)" font-weight="700">倉儲閘門 (X:60~95)</text>
+
+        <!-- 齒輪物資 -->
+        <circle cx="78" cy="128" r="3.8" fill="var(--svg-target)" stroke="var(--ink)" stroke-width="0.9"/>
+        <text x="84" y="131" font-size="5.5" fill="var(--svg-target)" font-weight="700">★齒輪 (78,128)</text>
+
+        <!-- 起點、夾取、放置時的 20×20 車身 -->
+        <g fill="none" stroke="var(--ink-2)" stroke-width="0.8" stroke-dasharray="2 1.5">
+          <rect x="49" y="0" width="20" height="20"/>
+          <rect x="68" y="102" width="20" height="20"/>
+          <rect x="1" y="170" width="20" height="20"/>
+        </g>
+
+        <!-- v2.2 車心路徑 -->
+        <g fill="none" stroke="var(--svg-path)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="59,10 59,78 78,78 78,112 54,112 54,121 11,121 11,180"/>
+        </g>
+        <line x1="11" y1="180" x2="11" y2="165" stroke="var(--svg-gate)" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+        <g fill="var(--svg-path)">
+          <circle cx="59" cy="10" r="2"/><circle cx="59" cy="78" r="1.6"/><circle cx="78" cy="78" r="1.6"/>
+          <circle cx="78" cy="106" r="1.6"/><circle cx="78" cy="112" r="2"/><circle cx="54" cy="112" r="1.6"/>
+          <circle cx="54" cy="121" r="1.6"/><circle cx="11" cy="121" r="1.6"/><circle cx="11" cy="180" r="2"/>
+        </g>
+        <g font-size="5.4" font-weight="700" fill="var(--svg-path)">
+          <text x="62" y="50">P1 前進 68</text>
+          <text x="61" y="74">P2 左移 19</text>
+          <text x="81" y="101">P3 前進 28</text>
+          <text x="90" y="114" fill="var(--svg-target)">降手臂＋套入 6</text>
+          <text x="35" y="109">P4 右移 24</text>
+          <text x="22" y="129">P5 前進 9</text>
+          <text x="18" y="118">P6 右移 43</text>
+          <text x="14" y="150">P7 前進 59</text>
+          <text x="24" y="186" fill="var(--svg-gate)">[放齒輪＋後退 15]</text>
+        </g>
+      </svg>
+    </div>
+    <div class="rg-callout rg-callout-ok">
+      <strong>MTC 座標以車頭為準：</strong><code>+Y</code> 是車頭前方，<code>+X</code> 是車子的右手邊。車子面向場內時，場地圖的右邊其實是車子的左手邊，看圖時要特別注意。P1～P7 一律填正數，程式送給底盤時會把 P2（左移）轉成負值。
+    </div>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead><tr><th>段落</th><th>結束時車心（距側牆, 距後牆）</th><th>最貼近的障礙物與間隙</th></tr></thead>
+        <tbody>
+          <tr><td>起點</td><td>(59, 10)</td><td>—</td></tr>
+          <tr><td><strong>P1</strong> 前進 68</td><td>(59, 78)</td><td>車尾離 L 形隔板橫段 3 cm（為第 2 段橫移預留）</td></tr>
+          <tr><td><strong>P2</strong> 左移 19</td><td>(78, 78)</td><td>車尾離 L 形隔板橫段 3 cm</td></tr>
+          <tr><td><strong>P3</strong> 前進 28</td><td>(78, 106)</td><td>停在齒輪前 6 cm；夾爪尖離 T 形隔板 9 cm</td></tr>
+          <tr><td>套入 6（固定）</td><td>(78, 112)</td><td>夾爪中心對準齒輪 (78, 128)；夾爪尖離 T 形隔板 3 cm</td></tr>
+          <tr><td><strong>P4</strong> 右移 24</td><td>(54, 112)</td><td>夾爪離 T 形隔板直段 4 cm</td></tr>
+          <tr><td><strong>P5</strong> 前進 9</td><td>(54, 121)</td><td>車尾離短隔板 6 cm、夾爪尖離 T 形隔板橫段 7.5 cm</td></tr>
+          <tr><td><strong>P6</strong> 右移 43</td><td>(11, 121)</td><td>車身離側牆 1 cm</td></tr>
+          <tr><td><strong>P7</strong> 前進 59</td><td>(11, 180)</td><td>車頭離佔領台 1 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rg-callout rg-callout-warn">
+      <strong>模擬依據：</strong>車寬 20、車長 20（實測）；手臂 10° 時夾爪中心在車頭前 6 cm，65° 時夾爪尖超出車頭 9 cm；夾爪最低點低於 10 cm 隔板，所以夾爪也當成會碰撞的部分計算。隔板位置取官方規格圖標註值。
+    </div>
+  </section>
+
+  <!-- 第三區塊：P1～P7 目視修正速查表與自動化動作序列 -->
+  <section class="rg-section" id="tuning-table">
+    <h2>三、P1～P7 目視修正速查表與自動化動作序列</h2>
+    <p>以下整理 <code>P1 ~ P7</code> 的 OLED 顯示文字、預設值、S-Curve 運動參數與賽場試跑目視修正口訣：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>代號（變數）</th>
+            <th>OLED 第一行文字</th>
+            <th>預設值 (cm)</th>
+            <th>移動軸向與 S-Curve 參數</th>
+            <th>動作說明與現場試跑目視修正口訣</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P1</strong> (<code>p1</code>)</td>
+            <td><code>A:CLAW 1.FWD</code></td>
+            <td><strong><code>68</code></strong></td>
+            <td><code>X=0, Y=p1, R=0</code><br><code>VM=1000, A=800, AD=-800</code></td>
+            <td><strong>第 1 段：前進</strong>。<br>第 2 段左移時車尾擦到 L 形隔板 → P1 加 1～2，<strong>P3 減同樣的量</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P2</strong> (<code>p2</code>)</td>
+            <td><code>A:CLAW 2.LEFT</code></td>
+            <td><strong><code>19</code></strong></td>
+            <td><code>X=-p2, Y=0, R=0</code><br><code>VM=800, A=600, AD=-600</code></td>
+            <td><span class="rg-badge rg-badge-warn">★常調</span> <strong>第 2 段：左移對準齒輪</strong>。<br>套入時齒輪偏夾爪左邊 → <strong>加</strong>；偏右邊 → <strong>減</strong>。<strong>P6 跟著加減同樣的量</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P3</strong> (<code>p3</code>)</td>
+            <td><code>A:CLAW 3.FWD-GEAR</code></td>
+            <td><strong><code>28</code></strong></td>
+            <td><code>X=0, Y=p3, R=0</code><br><code>VM=1000, A=800, AD=-800</code></td>
+            <td><span class="rg-badge rg-badge-warn">★常調</span> <strong>第 3 段：前進到齒輪前 6 cm</strong>。<br>只夾到齒輪前緣 → <strong>加 1～2</strong>（最多 30）；把齒輪推走 → <strong>減 1～2</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P4</strong> (<code>p4</code>)</td>
+            <td><code>A:CLAW 4.RIGHT</code></td>
+            <td><strong><code>24</code></strong></td>
+            <td><code>X=p4, Y=0, R=0</code><br><code>VM=800, A=600, AD=-600</code></td>
+            <td><strong>第 4 段：右移讓開 T 形隔板直段</strong>。<br>第 5 段夾爪擦到 T 形隔板直段 → P4 加 2，<strong>P6 減同樣的量</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P5</strong> (<code>p5</code>)</td>
+            <td><code>A:CLAW 5.FWD</code></td>
+            <td><strong><code>9</code></strong></td>
+            <td><code>X=0, Y=p5, R=0</code><br><code>VM=800, A=600, AD=-600</code></td>
+            <td><strong>第 5 段：前進讓車尾越過短隔板</strong>。<br>第 6 段車尾擦短隔板 → <strong>加 1～2</strong>；夾爪擦 T 形隔板橫段 → <strong>減 1～2</strong>。<strong>P7 反向補同樣的量</strong></td>
+          </tr>
+          <tr>
+            <td><strong>P6</strong> (<code>p6</code>)</td>
+            <td><code>A:CLAW 6.RIGHT</code></td>
+            <td><strong><code>43</code></strong></td>
+            <td><code>X=p6, Y=0, R=0</code><br><code>VM=800, A=600, AD=-600</code></td>
+            <td><span class="rg-badge rg-badge-warn">★常調</span> <strong>第 6 段：右移靠向側牆</strong>。<br>車身擦側牆 → <strong>減 1</strong>；齒輪靠場中那側懸空 → <strong>加 1</strong>（車身只剩約 1 cm 就貼牆）</td>
+          </tr>
+          <tr>
+            <td><strong>P7</strong> (<code>p7</code>)</td>
+            <td><code>A:CLAW 7.FWD-PLAT</code></td>
+            <td><strong><code>59</code></strong></td>
+            <td><code>X=0, Y=p7, R=0</code><br><code>VM=1000, A=600, AD=-600</code></td>
+            <td><span class="rg-badge rg-badge-warn">★常調</span> <strong>第 7 段：前進到佔領台前</strong>。<br>齒輪沒放上台面 → <strong>加 1</strong>（車頭只剩約 1 cm）；車頭撞到佔領台 → <strong>減 1～2</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>全國賽自動化完整動作序列（模式 1 <code>mode = 1</code>）</h3>
+    <ol>
+      <li><strong>啟動與儲存</strong>：在模式 0 按下 PS3 <code>START</code>，先將 <code>P1 ~ P7</code> 寫入 EEPROM / NVS，設定 <code>mode = 1</code>、<code>abortAuto = 0</code>，OLED 顯示 <code>A:CLAW AUTO</code> / <code>RUNNING...</code>（執行期間主控板 A/B 按鍵忽略）。</li>
+      <li><strong>手臂預備姿態</strong>：手臂水平置中 <code>90°</code> → 升降至 <code>30°</code> → 夾爪張開 <code>80°</code>（三個動作都是直接轉到定位）。</li>
+      <li><strong>[檢查中止] → P1 前進</strong>：<code>moveSCurve(0, p1, 0, 1000, 800, -800, 0, 0)</code>。</li>
+      <li><strong>[檢查中止] → P2 左移</strong>：<code>moveSCurve(-p2, 0, 0, 800, 600, -600, 0, 0)</code>（<code>.tb</code> 版的 X 填入「<code>0 - p2</code>」積木）。</li>
+      <li><strong>[檢查中止] → P3 前進到齒輪前 6 cm</strong>：<code>moveSCurve(0, p3, 0, 1000, 800, -800, 0, 0)</code>。</li>
+      <li><strong>[檢查中止] → 夾取齒輪</strong>：升降直接降至 <code>10°</code> → <strong>慢速前進 6 cm</strong> <code>moveSCurve(0, 6, 0, 400, 400, -400, 0, 0)</code> → 夾爪花 <code>1 秒</code>慢慢夾緊到 <code>150°</code> → 再等 <code>1 秒</code>確定夾穩 → 升降花 <code>1 秒</code>慢慢抬至 <code>65°</code>。</li>
+      <li><strong>[檢查中止] → P4 右移</strong>：<code>moveSCurve(p4, 0, 0, 800, 600, -600, 0, 0)</code>。</li>
+      <li><strong>[檢查中止] → P5 前進</strong>：<code>moveSCurve(0, p5, 0, 800, 600, -600, 0, 0)</code>。</li>
+      <li><strong>[檢查中止] → P6 右移</strong>：<code>moveSCurve(p6, 0, 0, 800, 600, -600, 0, 0)</code>。</li>
+      <li><strong>[檢查中止] → P7 前進到佔領台前</strong>：<code>moveSCurve(0, p7, 0, 1000, 600, -600, 0, 0)</code>。</li>
+      <li><strong>[檢查中止] → 放置齒輪並後退</strong>：升降直接降至 <code>45°</code> → 夾爪張開 <code>80°</code> → 等待 <code>0.2 秒</code> → 升降直接抬至 <code>65°</code> → 慢速後退 15 cm <code>moveSCurve(0, -15, 0, 800, 500, -500, 0, 0)</code> → 停車 → 設 <code>mode = 2</code>，OLED 顯示 <code>AUTO DONE!</code> / <code>PRESS SELECT</code>。</li>
+    </ol>
+  </section>
+
+  <!-- 第四區塊：參數連動與上場前實測 -->
+  <section class="rg-section" id="coord-warning">
+    <h2>四、參數連動與上場前實測</h2>
+    <h3>調一段要記得補另一段</h3>
+    <ul>
+      <li><strong>夾取前後位置</strong> ＝ <code>P1 + P3 + 6</code>：P1 加 2，P3 就要減 2。</li>
+      <li><strong>最後距側牆</strong> ＝ <code>59 + P2 − P4 − P6</code>：P2 加 2，P6 也要加 2；P4 加 2，P6 要減 2。</li>
+      <li><strong>放置前後</strong>：P5 改了，P7 要反向補同樣的量。</li>
+    </ul>
+    <div class="rg-callout rg-callout-warn">
+      <strong>⚠️ 上場前請先實測：</strong>
+      <ul>
+        <li><strong>佔領台放置（2026-10-27 已實測通過）</strong>：預設值在測試場地一次完成夾取、放上佔領台並觸發閘門拉桿（從按 START 到放好約 38 秒）。換場地或換車後，仍建議先手推確認夾爪不會撞到台緣。</li>
+        <li><strong>擺車位置</strong>：車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線）；擺車差 1 cm，夾取位置就差 1 cm。</li>
+        <li><strong>分段試跑</strong>：第一次可在每段結束時按 <code>SELECT + START</code> 中止，量車心位置再決定調哪個參數。</li>
+        <li><strong>橫移打滑</strong>：若 P2、P4、P6 普遍走不夠，先用 MTC 微調參數（x 方向）整體修正，再微調個別 P 值。</li>
+        <li><strong>燒錄後第一次開機</strong>：OLED 應顯示 <code>A:CLAW 1.FWD</code> / <code>68</code>；按 <code>L2 + R2</code> 可隨時還原預設值。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

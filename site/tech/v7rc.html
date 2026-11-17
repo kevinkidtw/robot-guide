@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>V7RC 手機版（老師參考）｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=b4b768f9">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">技術 / V7RC 手機版（老師參考）</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="../tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="tech/v7rc.html" href="../tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">FOR TEACHERS · V7RC APP · GAME ADV</p>
+    <h1>V7RC 手機版（老師參考）</h1>
+    <p class="rg-dek">PS3 搖桿版的手機藍牙版本，給老師參考。7 段自動化路徑、P1~P7 預設值、夾取時序都和 PS3 版相同，只換掉遙控方式；手動操作的方向鍵與速度和兔比積木 V7RC 版（夾爪V7RC初版.tb、發射V7RC優化版.tb）相同。</p>
+  </header>
+
+  <section class="rg-section" id="download">
+    <h2>下載</h2>
+    <div class="rg-dl-list">
+      <div class="rg-dl-row">
+        <div class="rg-dl-info">
+          <div class="rg-dl-title">V7RC 手機版 C++ 原始碼（.ino）</div>
+          <div class="rg-dl-desc"><code>發射與夾爪含全國賽自動化_V7RC手機版_v2.2.ino</code> · 用<a href="https://tubitblock.trgreat.com/arduino-ide.html" target="_blank" rel="noopener">鴻兔線上 Arduino IDE</a>開啟，Board 選 ESP32 Dev Module，按「編譯並燒錄」。V7RC_BT 函式庫已內建在鴻兔伺服器。</div>
+        </div>
+        <a class="rg-btn" href="../downloads/發射與夾爪含全國賽自動化_V7RC手機版_v2.2.ino" download>下載 .ino</a>
+      </div>
+      <div class="rg-dl-row">
+        <div class="rg-dl-info">
+          <div class="rg-dl-title">老師操作說明（Markdown 版）</div>
+          <div class="rg-dl-desc"><code>V7RC手機版_老師操作說明.md</code> · 與本頁內容相同，適合離線閱讀。</div>
+        </div>
+        <a class="rg-btn rg-btn-secondary" href="../downloads/V7RC手機版_老師操作說明.md" download>下載 .md</a>
+      </div>
+    </div>
+    <div class="rg-callout rg-callout-warn">
+      <b>斷電記憶</b>
+      和 PS3 版 .ino 互換燒錄時，車種與 P1~P7 會保留（同一組 NVS 記憶）。和 .tb 積木版的記憶不互通，換用後請重新確認 P1~P7。
+    </div>
+  </section>
+
+  <section class="rg-section" id="connect">
+    <h2>一、連線</h2>
+    <ol>
+      <li>車子開機，OLED 顯示 2 秒藍牙名稱，例如 <code>TUBIT-3F2A</code>。名稱由晶片序號產生，每塊板子都不同，請寫在車身貼紙上。</li>
+      <li>OLED 最上面一行：還沒連線顯示 <code>BLE:TUBIT-3F2A</code>，連上後顯示 <code>PHONE OK</code>。</li>
+      <li>手機開 V7RC App，選 <b>Game ADV</b> 介面，在清單點選這台車的名稱。</li>
+    </ol>
+    <div class="rg-callout rg-callout-danger">
+      <b>先連先贏</b>
+      一台車同時只能被一支手機連上。開機後請立刻用自己的手機連，以免被別人誤連。
+    </div>
+  </section>
+
+  <section class="rg-section" id="layout">
+    <h2>二、手機佈局一覽</h2>
+    <div class="rg-pad-grid">
+      <div class="rg-pad">
+        <div class="rg-pad-title">A 車 · 手動控制</div>
+        <div class="rg-pad-body">
+          <div class="rg-pad-stick"><span><b>左搖桿</b>前後＋左右平移</span></div>
+          <div class="rg-pad-dpad">
+            <div class="rg-pad-key"><b>↖</b>夾緊</div><div class="rg-pad-key"><b>↑</b>手臂抬升</div><div class="rg-pad-key"><b>↗</b>張開</div>
+            <div class="rg-pad-key"><b>←</b>原地左轉</div><div class="rg-pad-key is-empty"></div><div class="rg-pad-key"><b>→</b>原地右轉</div>
+            <div class="rg-pad-key"><b>↙</b>手臂左轉</div><div class="rg-pad-key"><b>↓</b>手臂下降</div><div class="rg-pad-key"><b>↘</b>手臂右轉</div>
+          </div>
+        </div>
+        <div class="rg-pad-note">回待命：長按主控板 A 1 秒</div>
+      </div>
+      <div class="rg-pad">
+        <div class="rg-pad-title">A 車 · 待命調參（底盤鎖住）</div>
+        <div class="rg-pad-body">
+          <div class="rg-pad-stick"><span><b>推到底 1 秒<br>再放開</b>↑ 自動化<br>↓ 手動</span></div>
+          <div class="rg-pad-dpad">
+            <div class="rg-pad-key"><b>↖</b>按住 2 秒<br>還原預設</div><div class="rg-pad-key"><b>↑</b>+1</div><div class="rg-pad-key"><b>↗</b>+2</div>
+            <div class="rg-pad-key"><b>←</b>上一個 P</div><div class="rg-pad-key is-empty"></div><div class="rg-pad-key"><b>→</b>下一個 P</div>
+            <div class="rg-pad-key"><b>↙</b>—</div><div class="rg-pad-key"><b>↓</b>−1</div><div class="rg-pad-key"><b>↘</b>−2</div>
+          </div>
+        </div>
+        <div class="rg-pad-note">↑ ↓ ↗ ↘ 按住會連續加減</div>
+      </div>
+      <div class="rg-pad">
+        <div class="rg-pad-title">B 車 · 發射車</div>
+        <div class="rg-pad-body">
+          <div class="rg-pad-stick"><span><b>左搖桿</b>前後＋左右平移</span></div>
+          <div class="rg-pad-dpad">
+            <div class="rg-pad-key"><b>↖</b>全速後退</div><div class="rg-pad-key"><b>↑</b>仰角 +1 格</div><div class="rg-pad-key"><b>↗</b>按住 0.3 秒<br>發射</div>
+            <div class="rg-pad-key"><b>←</b>原地左轉</div><div class="rg-pad-key is-empty"></div><div class="rg-pad-key"><b>→</b>原地右轉</div>
+            <div class="rg-pad-key"><b>↙</b>砲台左轉</div><div class="rg-pad-key"><b>↓</b>仰角 −1 格</div><div class="rg-pad-key"><b>↘</b>砲台右轉</div>
+          </div>
+        </div>
+        <div class="rg-pad-note">仰角每格 3°，按住每 0.3 秒一格</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rg-section" id="claw">
+    <h2>三、A 車（夾爪車）各模式</h2>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead><tr><th>狀態</th><th>手機操作</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="6"><strong>待命調參</strong>（底盤鎖住）</td><td>方向鍵 ← →</td><td>切換 P1~P7</td></tr>
+          <tr><td>方向鍵 ↑ ↓</td><td>目前參數 +1 / −1（按住會連續加減）</td></tr>
+          <tr><td>方向鍵 ↗ ↘</td><td>目前參數 +2 / −2</td></tr>
+          <tr><td>方向鍵 ↖ 按住 2 秒</td><td>P1~P7 全部還原預設值</td></tr>
+          <tr><td>左搖桿往上推到底 1 秒 → 放開</td><td><strong>開始自動化</strong>（放開那一刻才出發）</td></tr>
+          <tr><td>左搖桿往下推到底 1 秒 → 放開</td><td>進入手動控制</td></tr>
+          <tr><td><strong>自動化執行中</strong></td><td>推搖桿或按任何方向鍵</td><td>緊急中止，回到待命（每段移動結束時檢查）</td></tr>
+          <tr><td><strong>自動化完成</strong>（底盤鎖住）</td><td>左搖桿往下推到底 1 秒 → 放開</td><td>進入手動控制</td></tr>
+          <tr><td rowspan="5"><strong>手動控制</strong></td><td>左搖桿</td><td>前後＋左右平移</td></tr>
+          <tr><td>方向鍵 ← →</td><td>原地左轉 / 右轉（固定慢速，方便對位）</td></tr>
+          <tr><td>方向鍵 ↑ ↓</td><td>手臂抬升 / 下降</td></tr>
+          <tr><td>方向鍵 ↗ / ↖</td><td>夾爪張開 / 夾緊</td></tr>
+          <tr><td>方向鍵 ↙ ↘</td><td>手臂左轉 / 右轉</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>回到待命</strong>：自動化完成或手動控制時，長按<strong>主控板 A</strong> 1 秒。</p>
+  </section>
+
+  <section class="rg-section" id="board">
+    <h2>四、主控板按鍵與安全設計</h2>
+    <ul>
+      <li>A 車待命時單按 <b>B</b> → 切換成發射車；發射車長按 <b>A</b> 1 秒 → 切回夾爪車。車種會記住，下次開機沿用。</li>
+      <li>A 車在自動化完成或手動控制時長按 <b>A</b> 1 秒 → 回到待命。</li>
+    </ul>
+    <div class="rg-callout rg-callout-ok">
+      <b>斷線停車</b>
+      手機斷線、鎖螢幕，或 0.3 秒沒收到訊號，底盤立刻停車。練習或比賽時手機螢幕保持亮著。自動化執行中手機斷線，自動化會繼續跑完；要中止請在連線狀態下推搖桿或按方向鍵。
+    </div>
+  </section>
+
+  <section class="rg-section" id="diff">
+    <h2>五、和 PS3 版的差異</h2>
+    <p>Game ADV 介面只有「一支類比搖桿＋八向方向鍵」，比 PS3 搖桿少很多鍵，所以：</p>
+    <ul>
+      <li>旋轉改成方向鍵 ← → 固定慢速，不是類比。</li>
+      <li>搖桿推到底的速度與兔比積木 V7RC 版相同（約 250），比 PS3 版（約 127）快，可用 <code>STICK_MAX</code> 調整。</li>
+      <li>PS3 版的定點快捷鍵（手臂一鍵到 65°／10°、手臂一鍵轉到左右或回正、發射車仰角一鍵 45°／9°、L1／R1 定速平移）沒有放進來，改用方向鍵連續調整。</li>
+      <li>模式切換改成「搖桿推到底 1 秒再放開」與「長按主控板 A」。</li>
+    </ul>
+  </section>
+
+  <section class="rg-section" id="consts">
+    <h2>六、可調常數（程式最上方）</h2>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead><tr><th>常數</th><th>預設</th><th>什麼時候調</th></tr></thead>
+        <tbody>
+          <tr><td><code>PHONE_TIMEOUT_MS</code></td><td>300</td><td>沒收到訊號多久就停車</td></tr>
+          <tr><td><code>STICK_DEADZONE</code></td><td>8</td><td>手放開搖桿車子還會微動 → 調大</td></tr>
+          <tr><td><code>DPAD_THRESHOLD</code></td><td>50</td><td>方向鍵判斷門檻</td></tr>
+          <tr><td><code>STICK_MAX</code></td><td>250</td><td>搖桿推到底太快 → 調小（PS3 版約 127）</td></tr>
+          <tr><td><code>TURN_SPEED</code></td><td>50</td><td>方向鍵原地轉太慢或太快</td></tr>
+          <tr><td><code>HOLD_MS</code></td><td>1000</td><td>搖桿推到底要維持多久才算指令</td></tr>
+          <tr><td><code>RESET_HOLD_MS</code></td><td>2000</td><td>↖ 按住多久才還原 P1~P7</td></tr>
+          <tr><td><code>FIRE_HOLD_MS</code></td><td>300</td><td>↗ 按住多久才發射，太容易誤發就調大</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rg-section" id="faq">
+    <h2>七、常見問題</h2>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead><tr><th>症狀</th><th>處理</th></tr></thead>
+        <tbody>
+          <tr><td>清單找不到車子</td><td>確認車子有開、沒被別支手機連著；手機以前連過但重燒過程式 → 到手機藍牙設定「忘記此裝置」</td></tr>
+          <tr><td>不知道哪個是我的車</td><td>看 OLED 最上面一行的藍牙名稱</td></tr>
+          <tr><td>連上了但車子不動</td><td>App 要選 Game ADV 介面；A 車要先進手動控制，待命狀態底盤是鎖住的</td></tr>
+          <tr><td>按 ↖ ↗ 卻變成升降</td><td>斜角沒按準，手指偏上了</td></tr>
+          <tr><td>原地轉方向相反</td><td>把程式裡兩處 <code>TURN_SPEED</code> 前的正負號對調</td></tr>
+          <tr><td>手機一鎖螢幕車子就停</td><td>正常的安全設計</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

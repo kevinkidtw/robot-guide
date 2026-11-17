@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>審查紀錄｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="../assets/rg.css?v=0ee58b4a">
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="../index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">技術 / 程式審查紀錄</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="../index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="../match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="../match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="../controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="../controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="../tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="../tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="../tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link is-current" aria-current="page data-rg-page="tech/review.html" href="../tech/review.html">審查紀錄</a>
+      <a class="rg-nav-link" data-rg-page="faq.html" href="../faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">CODE REVIEW &amp; CHANGELOG · v1 → v2 → v2.1 → v2.2</p>
+    <h1>程式邏輯審查紀錄與賽場實機驗證清單</h1>
+    <p class="rg-dek">完整記錄從 v1 初版、v2 第一次修正到 v2.1 正式版之 8 大工程議題演進，以及賽前必須在實機與場地完成的 4 項驗證步驟。</p>
+  </header>
+
+  <!-- v2.2 路徑修正 -->
+  <section class="rg-section" id="v22">
+    <h2>v2.2 路徑修正（2026-10-27）</h2>
+    <p>實測影片顯示第 2 段橫移往反方向開出場外，且第 1 段停下時夾爪頂到側牆邊的短隔板。v2.2 只修改自動化路徑，PS3 MAC 配對、A/B 車種切換與中止流程不變。</p>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead><tr><th>項目</th><th>v2.1</th><th>v2.2</th></tr></thead>
+        <tbody>
+          <tr><td>左右方向</td><td>把場地圖的右邊當成 <code>+X</code>（實際是車子的左手邊）</td><td><code>+X</code>＝車子右手邊；P2 左移送 <code>-P2</code>，P4／P6 右移</td></tr>
+          <tr><td>P 參數意義</td><td>帶正負號的座標位移 <code>63, 78, 32, -25, 14, -50, 56</code></td><td>以車子方向為準的正數距離 <code>68, 19, 28, 24, 9, 43, 59</code></td></tr>
+          <tr><td>起點與路線</td><td>貼出發區角落，走側牆通道（夾爪會頂到短隔板、橫移約 70 cm）</td><td>車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線），走中央通道（橫移 19 cm）</td></tr>
+          <tr><td>夾取齒輪</td><td>到位後直接降手臂夾取</td><td>停在齒輪前 6 cm → 降手臂 → 慢速前進 6 cm → 夾緊</td></tr>
+          <tr><td>速度</td><td>全部 <code>VM 1200 / A 800</code></td><td>橫移與搬運段 <code>VM 800 / A 600</code>，P7 <code>VM 1000 / A 600</code></td></tr>
+          <tr><td>斷電記憶</td><td><code>.tb</code> 旗標 <code>0xA6</code>、<code>.ino</code> 鍵名 <code>p1~p7</code></td><td><code>.tb</code> 旗標 <code>0xA7</code>、<code>.ino</code> 鍵名 <code>q1~q7</code>（舊參數自動失效）</td></tr>
+          <tr><td>發射車 L1／R1</td><td>L1 實際右移、R1 實際左移（與按鍵位置相反）；說明把 L2 寫成轉向</td><td>程式互換為 L1 左移、R1 右移；L2 說明更正為快速後退</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第一區塊：版本演進與問題修正對照表（v1 → v2 → v2.1） -->
+  <section class="rg-section" id="version-history">
+    <h2>一、版本演進與問題修正對照表（v1 → v2 → v2.1）</h2>
+    <p>針對競賽規則（特別是全國賽補充規則一（三）：機器人 A 未完成自動控制任務前直接以遙控器控制，每次扣 2 分）與現場高壓操作情境，以下列出 <code>v2.1</code> 最關鍵的三項修正，以及完整的 8 大議題三版本對照表：</p>
+
+    <div class="rg-callout rg-callout-danger">
+      <strong>🔴 v2.1 修正 1【高風險修正】：自動化緊急中止（<code>SELECT + START</code>）後誤切手動扣分問題</strong>
+      <ul>
+        <li><strong>問題成因（v2 漏洞）</strong>：在 v2 版中，按下 <code>SELECT + START</code> 中止自動化後會將狀態設為<strong>模式 2（完成鎖車）</strong>。但當程式跳出自動化回到主迴圈下半部時，選手的手指通常還按著 <code>SELECT</code>，導致同一輪主迴圈緊接著觸發 <code>mode == 2 &amp;&amp; select</code> 判斷，直接跳進<strong>模式 3（手動模式）</strong>！一旦選手推動搖桿，即違反補充規則一（三）遭判扣 2 分。</li>
+        <li><strong>v2.1 修正方案</strong>：偵測到 <code>SELECT + START</code> 時，立即執行 <code>runxyr(0, 0, 0)</code> 煞停底盤，並將狀態直接設回<strong>模式 0（待命調參）</strong>而非模式 2；OLED 顯示 <code>AUTO ABORT</code> / <code>READY AGAIN</code> 持續 1 秒，接著以 <code>while</code> 迴圈等待 <code>SELECT</code> 與 <code>START</code> 雙鍵皆放開後才返回主迴圈，避免誤入模式 2 或模式 3。</li>
+      </ul>
+    </div>
+
+    <div class="rg-callout rg-callout-warn">
+      <strong>🟠 v2.1 修正 2【中風險修正】：模式 2／3 用 <code>L1 + START</code> 回調參導致先張爪掉物問題</strong>
+      <ul>
+        <li><strong>問題成因（v1 / v2 漏洞）</strong>：舊版設計在模式 2 或模式 3 按 <code>L1 + START</code> 退回模式 0。即使 v2 將 <code>L1 + START</code> 移至 <code>if-else</code> 最前端，人類手指仍難以在同一個 <code>20ms</code> 輪詢週期內同時壓下兩顆按鍵；在模式 3 夾持物資時，只要 <code>L1</code> 比 <code>START</code> 早幾毫秒按下，第一輪迴圈就會先執行 <code>ATARM_ClawCtrl(false, 0.5)</code> 張開夾爪，導致夾住的齒輪或物資掉落。</li>
+        <li><strong>v2.1 修正方案</strong>：移除 <code>L1 + START</code> 組合鍵，在模式 2 與模式 3 一律改為<strong>長按 <code>START</code> 滿 1 秒</strong>（<code>startHold &gt; 50</code> 次 × <code>20ms</code>）退回模式 0。按住 <code>START</code> 期間先強制呼叫 <code>runxyr(0, 0, 0)</code> 停車，短按不觸發任何動作，滿 1 秒切換回模式 0 後等待 <code>START</code> 放開才繼續，讓 <code>L1</code> 單純負責張開夾爪。</li>
+      </ul>
+    </div>
+
+    <div class="rg-callout">
+      <strong>🔵 v2.1 修正 3【中風險修正】：主控板按鍵長按結算期間底盤滑行問題</strong>
+      <ul>
+        <li><strong>問題成因（v2 漏洞）</strong>：v2 將主控板 A / B 按鍵改為「等到按鍵放開才完整結算」，且發射車切回夾爪車需長按 <code>A</code> 鍵滿 1 秒（長按 <code>A+B</code> 進配對需滿 1.5 秒）。若選手按下主控板按鍵前搖桿正推著移動，進入等待放開的阻塞迴圈期間，底盤馬達會維持最後一次的驱动速度繼續滑行 1 秒以上。</li>
+        <li><strong>v2.1 修正方案</strong>：在主迴圈偵測到 <code>Button_A</code> 或 <code>Button_B</code> 按下的瞬間、進入等待放開迴圈之前，先執行 <code>runxyr(0, 0, 0)</code>（<code>.ino</code> 為 <code>mtc.driveVectorOpen(0, 0, 0)</code>）強制煞停底盤。</li>
+      </ul>
+    </div>
+
+    <h3>v1 → v2 → v2.1 八大工程議題完整演進對照表</h3>
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>工程議題</th>
+            <th>v1（初版整合版）</th>
+            <th>v2（第一次修正版）</th>
+            <th>v2.1（目前正式版）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 斷電記憶<br>（MAC、車種、P1~P7）</strong></td>
+            <td>僅 <code>.ino</code> 版有 NVS 記憶，且每次按方向鍵就寫入 Flash；<code>.tb</code> 版斷電即全部還原預設值</td>
+            <td><code>.tb</code> 版加入 EEPROM（位址 <code>0~15</code>）、<code>.ino</code> 版維持 NVS；改為只在離開模式 0 與切換車種時寫入</td>
+            <td><span class="rg-badge rg-badge-ok">維持 v2 設計</span><br>雙版本皆具斷電記憶與雙校驗防呆</td>
+          </tr>
+          <tr>
+            <td><strong>2. 換搖桿 MAC 套用方式</strong></td>
+            <td><code>.tb</code> 版在主迴圈用 <code>btStop()</code> + <code>Ps3.begin()</code> 熱切換，實際上無法重啟藍牙控制器</td>
+            <td>雙版本配對完成後統一呼叫 <code>ESP.restart()</code> 重新開機套用新 MAC；開機配對視窗延長為 3 秒</td>
+            <td><span class="rg-badge rg-badge-ok">維持 v2 設計</span><br>存檔顯示 <code>PS3 MAC SAVED!</code> 1 秒後自動重啟</td>
+          </tr>
+          <tr>
+            <td><strong>3. 主控板 A/B 按鍵判定與防誤觸</strong></td>
+            <td>等 0.15 秒判單雙鍵，按住每 0.35 秒連加；比賽手動中誤觸 A/B 會切車種或卡進配對無法取消</td>
+            <td>改為「放開才完整結算」；模式 1/2/3 忽略主控板按鍵；待命進配對需長按 A+B ≥ 1.5s；發射車切夾爪需長按 A ≥ 1s；配對加 30 秒逾時取消</td>
+            <td><span class="rg-badge rg-badge-warn">★新增 v2.1 修正 3</span><br>主控板按鍵按下瞬間先執行 <code>runxyr(0,0,0)</code> 停車，避免長按結算期間車體依最後速度滑行</td>
+          </tr>
+          <tr>
+            <td><strong>4. 模式 0 還原預設值與進手動</strong></td>
+            <td>單按 <code>R2</code> 直接還原預設值（無提示、易誤觸）；單按 <code>SELECT</code> 直接進手動（A 車易誤觸違規扣 2 分）</td>
+            <td>還原預設值改為 <code>L2 + R2</code> 雙鍵並顯示 <code>RESET!</code>；模式 0 直接進手動改為 <code>SELECT + R1</code> 雙鍵（模式 2 維持單按 <code>SELECT</code>）</td>
+            <td><span class="rg-badge rg-badge-ok">維持 v2 設計</span><br>有效區隔 A 機與 B 機開賽操作</td>
+          </tr>
+          <tr>
+            <td><strong>5. 自動化緊急中止<br>（<code>SELECT + START</code>）</strong></td>
+            <td>無緊急中止機制，卡牆只能關電源重開</td>
+            <td>每段移動間檢查 <code>SELECT+START</code>，中止後設為<strong>模式 2</strong>；但選手若還按著 <code>SELECT</code> 會在同一輪迴圈直接落入模式 3（手動），違反補充規則扣 2 分</td>
+            <td><span class="rg-badge rg-badge-danger">★v2.1 修正 1</span><br>中止後直接設為<strong>模式 0</strong>（顯示 <code>AUTO ABORT / READY AGAIN</code> 1 秒），並等待雙鍵放開才回調參畫面</td>
+          </tr>
+          <tr>
+            <td><strong>6. 從模式 2 / 3 退回模式 0 調參</strong></td>
+            <td>按 <code>L1 + START</code> 回模式 0；但模式 3 會先觸發 <code>L1</code> 張爪導致物資掉落，且未等 <code>START</code> 放開會誤啟動自動化</td>
+            <td>將 <code>L1 + START</code> 移至 <code>if-else</code> 最前端並等待 <code>START</code> 放開；但手指難以在同一次 20ms 輪詢內同時壓下兩鍵，先按 <code>L1</code> 仍會張爪掉物</td>
+            <td><span class="rg-badge rg-badge-warn">★v2.1 修正 2</span><br>移除 <code>L1 + START</code>，模式 2 與模式 3 統一改為<strong>長按 <code>START</code> 滿 1 秒</strong>回模式 0（按下先停車、等放開）；<code>L1</code> 僅負責張開夾爪</td>
+          </tr>
+          <tr>
+            <td><strong>7. PS3 搖桿斷線保護</strong></td>
+            <td>斷線時未歸零速度，車體維持最後速度繼續滑行</td>
+            <td><code>!Ps3.isConnected()</code> 時強制執行 <code>runxyr(0, 0, 0)</code> 停車</td>
+            <td><span class="rg-badge rg-badge-ok">維持 v2 設計</span><br>手動操控期間斷線自動煞停</td>
+          </tr>
+          <tr>
+            <td><strong>8. 開機伺服馬達 <code>S0</code> 衝突</strong></td>
+            <td>開機同時初始化夾爪與發射器，共用 <code>S0</code> 造成訊號衝突</td>
+            <td>開機只依記憶中的 <code>carType</code> 初始化單一機構，切換車種時才初始化另一組</td>
+            <td><span class="rg-badge rg-badge-ok">維持 v2 設計</span><br>夾爪 <code>(S0,S7,S6)</code> 與發射器 <code>(S0,S1,S2)</code> 依車種分別初始化</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第二區塊：⚠️ 賽場仍待實機／實場驗證的 4 個項目 -->
+  <section class="rg-section" id="field-verification">
+    <h2>二、⚠️ 賽場仍待實機／實場驗證的 4 個項目</h2>
+    <p>雖然 <code>v2.1</code> 已完成程式碼與積木邏輯審查，但以下 4 個項目涉及實體硬體時序、副廠搖桿藍牙韌體差異與木作場地公差，<strong>上場比賽前請務必在實機與賽場完成實測確認</strong>：</p>
+
+    <div class="rg-table-wrap">
+      <table class="rg-table">
+        <thead>
+          <tr>
+            <th>待驗證項目</th>
+            <th>潛在風險與硬體原因</th>
+            <th>賽前／現場具體驗證步驟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 藍牙 <code>ESP.restart()</code> 重開機與 30 支副廠 PS3 搖桿喚醒相容性</strong></td>
+            <td>透過 <code>A+B</code> 配對精靈修改 MAC 並呼叫 <code>ESP.restart()</code> 軟重啟後，ESP32 藍牙堆疊會以新 MAC 啟動監聽；但部分副廠 PS3 搖桿在主機端斷線重啟後會進入休眠，不一定會自動重連。</td>
+            <td>
+              1. 測試配對精靈存檔重啟後，搖桿是否自動亮單燈連線。<br>
+              2. 若未自動連上，測試<strong>按一次搖桿中央 PS 鍵</strong>喚醒能否在 3 秒內連上；若仍不穩，改撥動控制板電源開關硬重啟一次，並預先測試備用搖桿。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. EEPROM（<code>.tb</code>）與 NVS（<code>.ino</code>）斷電 10 秒重開機讀寫驗證</strong></td>
+            <td>不同批次的 ESP32 開發板 Flash 分區配置可能略有差異，初次燒錄後需確認 <code>EEPROM.commit()</code> 或 <code>Preferences</code> 是否確實寫入非揮發性區段。</td>
+            <td>
+              1. 首次燒錄後，在模式 0 將 <code>P1</code> 改為 <code>64</code>，按一下主控板 <code>A</code> 鍵（觸發寫入）。<br>
+              2. <strong>拔除電池與 USB 完全斷電 10 秒</strong>後重新開機，確認 OLED 上的 <code>P1</code> 是否仍為 <code>64</code>，確認無誤後再按 <code>L2 + R2</code> 與 <code>A</code> 鍵恢復預設。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. 全國賽自動化路徑座標（<code>P2</code> 與 <code>P6</code> 車身半寬 15cm 偏移）實場試跑校正</strong></td>
+            <td>預設值 <code>68, 19, 28, 24, 9, 43, 59</code> 在 X 軸未扣除車貼左牆時的車身半寬（約 15 cm），直接走 <code>P2=78</code> 車心會到 <code>X≈93</code>，可能擦撞右上隔板 2，且 <code>P6=-50</code> 會停在佔領台外。</td>
+            <td>
+              1. 抵達賽場練習時，將 A 機貼齊左上角起點，手指放在 <code>SELECT + START</code> 隨時準備緊急中止。<br>
+              2. 觀察第 2 段右移終點：若偏右，將 <code>P2</code> 調小（預計約 <code>63</code> 左右），並<strong>同步調小 <code>P6</code> 的負值幅度</strong>以免第 6 段左移撞左牆（詳見 <a href="../tuning/index.html">P1~P7 路徑調參頁</a>）。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. <code>S0</code> 共用舵機腳位在車種切換瞬間的脈波訊號與結構鎖緊確認</strong></td>
+            <td>夾爪水平旋轉與發射台水平旋轉共用 <code>S0</code> 腳位。雖然開機只初始化單一機構，但在開機狀態下按主控板 <code>A / B</code> 切換車種時，重新配置 <code>S0</code> PWM 訊號瞬間舵機可能微幅跳動。</td>
+            <td>
+              1. 建議在<strong>換裝完快拆機構後，直接重開電源</strong>（開機即讀取記憶中的車種，若要換車種可在模式 0 按一次 B 鍵後重開）。<br>
+              2. 檢查夾爪與發射台底座固定在 <code>S0</code> 舵盤上的中心螺絲是否鎖緊，避免切換瞬間的初始角度定位造成機構卡死。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="../index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="../assets/rg.js?v=0f645629"></script>
+</body>
+</html>

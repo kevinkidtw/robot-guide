@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>已知限制與常見問題排解（FAQ）｜智創機器人程式說明站 (v2.2)</title>
+  <!-- rg-early:start -->
+<script>
+(function(){try{
+  var t=localStorage.getItem('rg-theme');
+  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+  var fs=localStorage.getItem('rg-fs');
+  if(fs==='0.92'||fs==='1'||fs==='1.12')document.documentElement.style.setProperty('--fs-user',fs);
+}catch(e){}})();
+</script>
+<!-- rg-early:end -->
+  <link rel="stylesheet" href="assets/rg.css?v=b4b768f9">
+  <style>
+    /* FAQ 專屬微調（選擇器皆以 .rg- 開頭） */
+    .rg-faq-quicknav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    .rg-faq-nav-card {
+      background: var(--sunk);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.86rem;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .rg-faq-nav-card:hover {
+      border-color: var(--accent);
+      background: var(--card);
+      color: var(--accent-strong);
+    }
+    .rg-faq-item {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .rg-faq-item.is-danger {
+      border-left-color: var(--danger);
+    }
+    .rg-faq-item.is-warn {
+      border-left-color: var(--warn);
+    }
+    .rg-faq-item h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .rg-faq-sec-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin: 0.75rem 0 0.35rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- rg-nav:start（共用頁首，由 build/build_site.py 自動注入，勿手改） -->
+<header class="rg-header">
+  <div class="rg-header-inner">
+    <div class="rg-brand-row">
+      <a class="rg-brand" href="index.html">🤖 智創機器人程式說明站</a>
+      <span class="rg-bread-sep">/</span>
+      <span class="rg-bread-here">常見問題排解 (FAQ)</span>
+    </div>
+    <div class="rg-tools">
+      <div class="rg-tool-group" role="group" aria-label="字級調整">
+        <button type="button" class="rg-tool-btn" data-rg-fs="0.92" aria-pressed="false" title="縮小字級">A－</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-fs="1" aria-pressed="true" title="標準字級">A</button>
+        <button type="button" class="rg-tool-btn" data-rg-fs="1.12" aria-pressed="false" title="放大字級">A＋</button>
+      </div>
+      <div class="rg-tool-group" role="group" aria-label="顯示模式">
+        <button type="button" class="rg-tool-btn" data-rg-theme="light" aria-pressed="false">淺色</button>
+        <button type="button" class="rg-tool-btn" data-rg-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" class="rg-tool-btn is-current" data-rg-theme="auto" aria-pressed="true">自動</button>
+      </div>
+    </div>
+  </div>
+  <nav class="rg-nav-bar" aria-label="全站導覽">
+    <div class="rg-nav-scroll">
+      <a class="rg-nav-link" data-rg-page="index.html" href="index.html">首頁</a>
+      <a class="rg-nav-link" data-rg-page="match/checklist.html" href="match/checklist.html">賽前檢查＆流程</a>
+      <a class="rg-nav-link" data-rg-page="match/card.html" href="match/card.html">A6 口袋卡</a>
+      <a class="rg-nav-link" data-rg-page="controls/index.html" href="controls/index.html">按鍵＆模擬器</a>
+      <a class="rg-nav-link" data-rg-page="controls/pairing.html" href="controls/pairing.html">搖桿配對教學</a>
+      <a class="rg-nav-link" data-rg-page="tuning/index.html" href="tuning/index.html">P1~P7 路徑調參</a>
+      <a class="rg-nav-link" data-rg-page="tech/state-machine.html" href="tech/state-machine.html">狀態機圖</a>
+      <a class="rg-nav-link" data-rg-page="tech/build.html" href="tech/build.html">燒錄＆EEPROM</a>
+      <a class="rg-nav-link" data-rg-page="tech/code.html" href="tech/code.html">程式碼導讀</a>
+      <a class="rg-nav-link" data-rg-page="tech/v7rc.html" href="tech/v7rc.html">V7RC 手機版</a>
+      <a class="rg-nav-link is-current" aria-current="page" data-rg-page="faq.html" href="faq.html">常見問題 FAQ</a>
+    </div>
+  </nav>
+</header>
+<!-- rg-nav:end -->
+
+<main class="rg-wrap">
+  <header class="rg-mast">
+    <p class="rg-kicker">選手 ＆ 現場教練 · 狀況排除</p>
+    <h1>已知限制與常見問題排解（FAQ）</h1>
+    <p class="rg-dek">彙整賽場檢錄與實戰中最常遇到的 8 大硬體、藍牙連線、調參操作與賽規問題，以「症狀 → 原因分析 → 賽場立即處置」結構化呈現，助選手在 30 秒內快速排除障礙。</p>
+  </header>
+
+  <!-- 快速導覽卡片區 -->
+  <section class="rg-section">
+    <h2>快速問題索引</h2>
+    <div class="rg-faq-quicknav">
+      <a class="rg-faq-nav-card" href="#faq-1"><span>📡</span> 1. 搖桿連不上（燈一直閃爍）</a>
+      <a class="rg-faq-nav-card" href="#faq-2"><span>🔢</span> 2. 配對 MAC 數字按過頭</a>
+      <a class="rg-faq-nav-card" href="#faq-3"><span>⏱️</span> 3. OLED 顯示 PAIR CANCEL</a>
+      <a class="rg-faq-nav-card" href="#faq-4"><span>🛑</span> 4. 自動化卡牆偏離（中止與重跑）</a>
+      <a class="rg-faq-nav-card" href="#faq-5"><span>📐</span> 5. 自動化擦隔板或放歪</a>
+      <a class="rg-faq-nav-card" href="#faq-6"><span>⚠️</span> 6. 誤觸 L2+R2 參數被還原搶救</a>
+      <a class="rg-faq-nav-card" href="#faq-7"><span>💾</span> 7. 調完參數關機重開沒存進去</a>
+      <a class="rg-faq-nav-card" href="#faq-8"><span>🔒</span> 8. 比賽中按主控板 A/B 沒反應</a>
+    </div>
+  </section>
+
+  <!-- FAQ 1 -->
+  <article class="rg-faq-item is-warn" id="faq-1">
+    <h3>
+      <span>1. 搖桿連不上（4 顆紅色指示燈一直閃爍、按鍵無反應）</span>
+      <span class="rg-code" style="font-size:0.75rem;">通訊故障</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>車輛開機後按下搖桿中央 PS 鍵，手把前端 4 顆紅燈持續慢閃或快閃，無法恆亮，車輛對搖桿推動毫無反應。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <ul>
+      <li><strong>原因 A（最常見）：</strong>主控板內部記憶的 MAC 與手上拿到的 PS3 搖桿貼紙後三組不同（可能拿錯手把，或上次配對未成功存檔）。</li>
+      <li><strong>原因 B：</strong>正處於開機前 3 秒配對視窗。程式在開機前 3 秒尚未呼叫 <code>Ps3.begin()</code> 啟動藍牙控制器，此時按手把無法建立連線。</li>
+      <li><strong>原因 C：</strong>配對完成後程式執行了 <code>ESP.restart()</code> 軟體重啟，部分副廠 PS3 搖桿在主板重啟後進入休眠未自動喚醒。</li>
+      <li><strong>原因 D：</strong>搖桿電池電量過低，或手把背後貼紙 MAC 含有十六進位英文字母 <code>A~F</code>（程式目前僅支援十進位數字 <code>0~9</code>）。</li>
+    </ul>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置</div>
+    <ol>
+      <li><strong>看螢幕核對號碼</strong>：重開控制板電源，在前 3 秒內觀看 OLED 第二行顯示的 <code>20:00:00:XX:YY:ZZ</code>，核對後三組是否與搖桿貼紙完全相同。</li>
+      <li><strong>號碼不同時立即重配</strong>：若號碼不對，在開機 3 秒內按一下主控板實體 <code>A+B</code> 放開進入配對精靈，或在待命模式 0 長按 <code>A+B</code> 滿 1.5 秒放開，依序設定後三組。</li>
+      <li><strong>等待 3 秒後再喚醒</strong>：確認開機 3 秒視窗結束、螢幕切入 <code>A:CLAW</code> 或 <code>B:GUN</code> 待命畫面後，再按下搖桿中央 PS 鍵喚醒手把。</li>
+      <li><strong>手把喚醒或硬體重開</strong>：若為配對後重啟未連上，再次單按 PS 鍵；若仍閃爍，將控制板電源開關關閉後重新開啟一次。</li>
+      <li><strong>換用備用搖桿</strong>：更換已充飽電且貼紙後三組全為 <code>0~9</code> 數字的備用 PS3 搖桿。</li>
+    </ol>
+  </article>
+
+  <!-- FAQ 2 -->
+  <article class="rg-faq-item" id="faq-2">
+    <h3>
+      <span>2. 配對時 MAC 數字按過頭（想要減小但沒有減號鍵）</span>
+      <span class="rg-code" style="font-size:0.75rem;">操作疑問</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>在配對精靈中輸入某一組（例如 G4、G5、G6）時，原本想輸入 <code>4</code> 卻不小心按成了 <code>6</code>，找不到倒退或減少數值的按鍵。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>主控板硬體僅有 A 鍵與 B 鍵兩個實體按鈕。程式將 B 鍵定義為十位數加 1（<code>B+10</code>）、A 鍵定義為個位數加 1（<code>A+1</code>），皆採 <code>0 → 1 → 2 → ... → 9 → 0</code> 單向循環遞增設計，並無減號鍵功能。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置</div>
+    <ol>
+      <li><strong>繼續單按該鍵繞一圈</strong>：若個位數按過頭，繼續單按 <code>A</code> 鍵，數值跳過 9 之後會自動回到 <code>0</code>，再繼續數到目標數字即可（十位數按過頭則連續按 <code>B</code> 鍵繞回）。</li>
+      <li><strong>已按 A+B 跳至下一組時</strong>：若已經按下 <code>A+B</code> 確認了錯誤的該組並跳到下一組，<strong>請雙手完全放開主控板靜置 30 秒</strong>！程式觸發 30 秒逾時保護後會自動取消，並顯示 <code>PAIR CANCEL / RESTORED</code> 還原回原本舊 MAC，隨後再重新長按 <code>A+B</code> 滿 1.5 秒重新進精靈輸入。</li>
+    </ol>
+  </article>
+
+  <!-- FAQ 3 -->
+  <article class="rg-faq-item" id="faq-3">
+    <h3>
+      <span>3. OLED 顯示 PAIR CANCEL 與 RESTORED</span>
+      <span class="rg-code" style="font-size:0.75rem;">安全保護</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>正在設定 MAC 過程中，螢幕突然跳出第一行 <code>PAIR CANCEL</code>、第二行 <code>RESTORED</code>，隨後自動離開設定精靈回到原本的主畫面。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>這是 程式的防呆逾時保護機制。進入配對精靈後，若在任一組（G4、G5 或 G6）超過 **30 秒**（內部計數 600 次 × 50ms）沒有按下主控板的任何按鈕，系統會判定為誤入或選手放棄設定，自動中斷設定程序。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置</div>
+    <ol>
+      <li><strong>無需緊張，舊設定完整保留</strong>：此時程式已自動還原進入配對前的原 MAC，不會覆寫 EEPROM/NVS 記憶體。</li>
+      <li><strong>重新進入精靈</strong>：若仍需更換 MAC，請在夾爪車待命模式 0（或發射車待命狀態）下，按住主控板實體 <code>A+B</code> 雙鍵滿 **1.5 秒** 放開，即可再次進入配對精靈。</li>
+    </ol>
+  </article>
+
+  <!-- FAQ 4 -->
+  <article class="rg-faq-item is-danger" id="faq-4">
+    <h3>
+      <span>4. 自動化跑一半卡牆或路線偏掉（如何緊急中止與重跑）</span>
+      <span class="rg-code" style="font-size:0.75rem;">比賽處分風險</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>機器人 A 啟動自動化後，因起點擺歪、地面打滑或碰撞隔板，導致車體卡在牆角空轉或嚴重偏離路徑。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>麥克納姆輪底盤為開迴路 S-Curve 步進定位，極度依賴出發區擺車位置（車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線））與地面抓地力。一旦起點角度歪斜或中途擦撞障礙物，後續所有段落座標將產生累積誤差。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置（嚴禁違規切手動）</div>
+    <ol>
+      <li><strong>立即按住 <code>SELECT + START</code> 雙鍵</strong>：<br>
+        在模式 1 執行中，選手立即按住搖桿上的 <strong><code>SELECT + START</code></strong> 雙鍵。機器人會在當前段落動作結束時立即停車煞死底盤，OLED 螢幕顯示 <code>AUTO ABORT / READY AGAIN</code> 1.0 秒。
+      </li>
+      <li><strong>雙鍵放開，安全退回模式 0</strong>：<br>
+        等選手放開 <code>SELECT</code> 與 <code>START</code> 後，程式會退回 <strong>模式 0（待命調參）</strong>，不會進入模式 2 或手動模式 3。
+      </li>
+      <li><strong>嚴禁按 <code>SELECT + R1</code> 切手動</strong>：<br>
+        依全國賽補充規則一（三），自動化未完成前切換手動操控者每次扣 2 分！切勿在此時手動開車。
+      </li>
+      <li><strong>舉手報告裁判獲准重跑</strong>：<br>
+        選手立即向現場裁判舉手並報告狀況，獲得裁判同意後將機器人搬回出發區依擺車方式重新對齊。
+      </li>
+      <li><strong>微調參數後重新啟動</strong>：<br>
+        若已知偏差段落，可在模式 0 用方向鍵微調對應 P 參數，確認無誤後單按 <strong><code>START</code></strong> 重新執行自動化。
+      </li>
+    </ol>
+  </article>
+
+  <!-- FAQ 5 -->
+  <article class="rg-faq-item is-warn" id="faq-5">
+    <h3>
+      <span>5. 自動化橫移方向不對、擦到隔板，或齒輪沒放上佔領台</span>
+      <span class="rg-code" style="font-size:0.75rem;">路徑幾何偏差</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>第 2 段橫移方向和預期相反（例如往側牆或場外開）；或夾爪頂到隔板、齒輪被推倒、放不上佔領台。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>MTC 底盤座標以車頭為準：<code>+X</code> 是<strong>車子的右手邊</strong>。車子面向場內時，場地圖的右邊其實是車子的左手邊。P1～P7 都是以車子方向為準的正數距離（P2 左移、P4／P6 右移），路線是從出發區靠場中那一側出發、走中央通道。方向不對，多半是燒錄到別的程式或擺車位置錯了；擦撞或放歪，則是擺車偏差或地面打滑累積的誤差。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置</div>
+    <ol>
+      <li><strong>確認燒錄的是下載區的程式</strong>：模式 0 第一段應顯示 <code>A:CLAW 1.FWD</code> / <code>68</code>（還原預設值後）；顯示其他名稱代表燒錄到別的程式，請重新燒錄。</li>
+      <li><strong>確認擺車</strong>：車尾貼後牆、車身左側在出發區靠場中框線內側留 1 cm（不壓線）。</li>
+      <li><strong>依現象調整並記得連動</strong>：改 P2 時 P6 同步加減；改 P1 時 P3 反向補；改 P5 時 P7 反向補。</li>
+      <li>詳細口訣請見 <a href="tuning/index.html">P1～P7 路徑調參與目視修正表</a>。</li>
+    </ol>
+  </article>
+
+  <!-- FAQ 6 -->
+  <article class="rg-faq-item is-danger" id="faq-6">
+    <h3>
+      <span>6. 參數不小心被還原成預設值（OLED 閃過 PARAM RESET / RESET!）</span>
+      <span class="rg-code" style="font-size:0.75rem;">緊急搶救秘訣</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>在待命調參模式下，OLED 螢幕突然顯示 <code>PARAM RESET</code> / <code>RESET!</code>，辛苦微調好的現場數值全部跳回預設值（<code>68, 19, 28, 24, 9, 43, 59</code>）。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>選手在模式 0 平放搖桿或手指不小心同時壓到了搖桿下方的 <strong><code>L2 + R2</code></strong> 雙扳機鍵，觸發了參數還原功能。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置（立即斷電可搶救！）</div>
+    <ol>
+      <li><strong>立即關閉電源（拔電池）</strong>：<br>
+        <strong>重點觀念：按 <code>L2 + R2</code> 僅重設 RAM 記憶體中的參數，尚未寫入 EEPROM/NVS Flash！</strong>只要<strong>還沒有按下 <code>START</code>、<code>SELECT + R1</code> 或主控板實體按鍵 <code>A / B</code></strong>，請立刻拔掉電池或關閉電源開關！
+      </li>
+      <li><strong>重新通電開機</strong>：<br>
+        重新開機後，程式會自動從 Flash 重新讀取上次儲存的參數，原本調好的數值立刻完整復原！
+      </li>
+      <li><strong>若已經按了 START 存檔</strong>：<br>
+        若不幸已經按下 <code>START</code> 覆寫了 Flash，請立即拿出 <a href="match/card.html">A6 隨身口袋卡</a> 上選手手寫記錄的數值，用方向鍵手動微調回正確參數。
+      </li>
+    </ol>
+  </article>
+
+  <!-- FAQ 7 -->
+  <article class="rg-faq-item" id="faq-7">
+    <h3>
+      <span>7. 微調完 P1～P7 後直接關電源，重開機發現參數沒存進去</span>
+      <span class="rg-code" style="font-size:0.75rem;">儲存機制</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>在模式 0 透過搖桿方向鍵好不容易調好參數，關閉電源準備檢錄，再次開機後發現 OLED 顯示的數值又變回修改前的舊參數。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>為保護 ESP32 內部 Flash 記憶體寫入壽命，避免選手連按方向鍵時頻繁擦寫 Flash 造成卡頓或毀損，程式設計為：在模式 0 按方向鍵只改 RAM 變數；只有在「**離開模式 0 時**（按 <code>START</code> 或 <code>SELECT+R1</code>）」與「**按主控板 A 或 B 切換車種時**」才會執行寫入與 <code>commit()</code>。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置</div>
+    <ol>
+      <li><strong>調完後單按主控板實體 <code>A</code> 鍵</strong>：在待命模式 0 調完參數若需關機，請單按一下主控板實體 <strong><code>A</code> 鍵</strong>。程式會強制將目前記憶體中的 <code>P1~P7</code> 完整寫入 EEPROM/NVS 並刷新螢幕。</li>
+      <li>或者按一下 <code>START</code> 進入自動化再立即按 <code>SELECT+START</code> 中止，亦會將參數永久儲存。</li>
+    </ol>
+  </article>
+
+  <!-- FAQ 8 -->
+  <article class="rg-faq-item" id="faq-8">
+    <h3>
+      <span>8. 比賽中按主控板 A / B 實體按鍵完全沒反應</span>
+      <span class="rg-code" style="font-size:0.75rem;">防誤觸保護</span>
+    </h3>
+
+    <div class="rg-faq-sec-title" style="color:var(--danger-strong);">🔴 現場症狀</div>
+    <p>機器人在場上移動或停下時，選手或教練用手按主控板上的 A 鍵或 B 鍵，螢幕和底盤完全沒有任何動作。</p>
+
+    <div class="rg-faq-sec-title" style="color:var(--ink-2);">🔍 發生原因分析</div>
+    <p>為了防止車輛在比賽高速搬運、物資對抗或碰撞中誤觸實體鍵導致跳出主程式或切換車種，程式做了兩層安全防護：</p>
+    <ul>
+      <li>夾爪車處於 <strong>模式 1（自動化中）、模式 2（完成鎖車）與模式 3（手動模式）</strong> 時，主迴圈完全忽略主控板 A、B 按鍵。</li>
+      <li>發射車模式下，單按 A 鍵無效，必須 <strong>長按 A 鍵滿 1.0 秒</strong> 放開才會切回夾爪車。</li>
+    </ul>
+
+    <div class="rg-faq-sec-title" style="color:var(--ok-strong);">🛠️ 賽場立即處置</div>
+    <ol>
+      <li><strong>夾爪車退回模式 0 恢復按鍵</strong>：若需在夾爪車使用主控板按鍵（切換發射車或配對搖桿），請先在模式 2 或模式 3 **長按搖桿 <code>START</code> 滿 1.0 秒** 退回模式 0。退回模式 0 後，主控板 A、B 鍵即恢復功能。</li>
+      <li><strong>發射車切換請長按 1 秒</strong>：若在發射車要切換回夾爪車，請按住主控板 <strong><code>A</code> 鍵滿 1.0 秒</strong> 放開即可切換。</li>
+    </ol>
+  </article>
+
+  <!-- 彙總提示 -->
+  <section class="rg-section">
+    <h2>賽場處置原則口訣</h2>
+    <div class="rg-callout rg-callout-ok">
+      <strong>🏆 賽場 30 秒應急口訣：</strong>
+      <ul style="margin:0.35rem 0 0;padding-left:1.25rem;">
+        <li><strong>連不上看 MAC</strong>：開機 3 秒看第二行，對照手把號碼，不對 <code>A+B</code> 重配。</li>
+        <li><strong>卡牆莫慌張</strong>：按住 <code>SELECT + START</code> 回模式 0，舉手經裁判同意搬回重跑。</li>
+        <li><strong>誤觸先斷電</strong>：誤按 <code>L2+R2</code> 數值變預設，立刻拔電池電源重開機復原。</li>
+        <li><strong>調完按 A 存</strong>：微調 P 參數若要關機，單按主控板 <code>A</code> 鍵寫入 Flash 永久保存。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- rg-footer:start -->
+<footer class="rg-footer">
+  <div>車城自造教育科技中心 · 2026 全國 AI 智創機器人競賽程式說明站 · <b>版本 v2.2</b>（更新日期：2026-10-27）</div>
+  <div><a href="index.html">回說明站首頁</a> · <a href="https://ccmtc.mooo.com/">回科技中心官網</a></div>
+</footer>
+<!-- rg-footer:end -->
+</main>
+
+<script src="assets/rg.js?v=0f645629"></script>
+</body>
+</html>
