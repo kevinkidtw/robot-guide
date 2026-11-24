@@ -113,7 +113,7 @@ cd /volume1/docker/ccmtc-official && stty -echo && printf '請輸入機器人站
 確認 `ccmtc-portal` 包含新的 `siteAuth.js`、`middleware.js`、`/robot-login` 頁面與 compose 內的 `robot` 服務定義後，執行部署：
 
 ```bash
-cd ~/Projects/NAS網站部署/ccmtc-official/ccmtc-portal
+cd ~/Projects/NAS網站部署/車城科技中心/ccmtc-official/ccmtc-portal
 ./deploy_nas.sh
 ```
 
@@ -122,7 +122,7 @@ cd ~/Projects/NAS網站部署/ccmtc-official/ccmtc-portal
 在專案目錄執行一鍵部署腳本（本機自動編譯驗證 → rsync 上傳 → 重啟容器 → 驗證導向）：
 
 ```bash
-cd ~/Projects/NAS網站部署/robot-guide
+cd ~/Projects/NAS網站部署/車城科技中心/robot-guide
 ./deploy_nas.sh
 ```
 
