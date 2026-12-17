@@ -278,7 +278,7 @@ def run_quick_checks() -> bool:
                 continue
 
             if val_clean.startswith('https://'):
-                # 允許一般外部參考網址（例如科技中心官網 https://ccmtc.mooo.com）
+                # 允許一般外部參考網址（例如科技中心官網 https://ccmtc.tw）
                 continue
 
             # 相對路徑解析

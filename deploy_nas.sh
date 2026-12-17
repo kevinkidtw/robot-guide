@@ -26,7 +26,7 @@ SSH_OPTS=(-o StrictHostKeyChecking=no -o ConnectTimeout=20)
 DOCKER_BIN="/var/packages/ContainerManager/target/usr/bin"
 REMOTE_DIR="/volume1/docker/robot-guide"
 COMPOSE_DIR="/volume1/docker/ccmtc-official"
-SITE_URL="https://ccmtc.mooo.com/robot/"
+SITE_URL="https://ccmtc.tw/robot/"
 
 echo "=== 步驟 1：連線檢查 ==="
 if ! ssh "${SSH_OPTS[@]}" -o BatchMode=yes "${HOST}" true 2>/dev/null; then
